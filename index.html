@@ -1,0 +1,1341 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Darts-WM Bingo</title>
+<meta name="claude:search" content="Ein Bingo-Spiel zur Darts-Weltmeisterschaft im Alexandra Palace mit einer Startseite und vier Bereichen in einer Leiste unten: eine Karte für die ganze WM, eine neue Karte für jeden Spieltag und eine schnelle 4 mal 4 Karte für jedes einzelne Match. Im Match-Modus zeigt ein Spielplan der ersten beiden Runden die nächsten Paarungen, ein Tipp startet die Karte, und ein Sammelalbum füllt sich mit allen 128 Spielern als normale, Gold- oder Diamant-Karten. In den Einstellungen lassen sich Hell- und Dunkelmodus, Akzentfarbe und Schriftgröße wählen. Man tippt Felder wie Neun-Darter, 170er Checkout, Bust oder Kostüm im Publikum an, hakt sie ab und sammelt Bingos. Dunkles Design in Dartboard-Farben Rot, Grün, Schwarz und Creme. Auch bekannt als Darts-Bingo, WM-Bingo oder Ally-Pally-Bingo.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:ital,wght@0,600;0,800;1,800&family=Barlow:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--bg:#121212;--ink:#f3ead6;--mut:#b8ad97;--card:#efe4cc;--cink:#191919;--red:#e0362b;--grn:#1f8f4f;--edge:#2b2b2b;--s0:#121212;--s1:var(--s1);--s2:#171717;--gbg:#0a0a0a}
+:root[data-look=light]{color-scheme:light;--bg:#f3eee3;--ink:#1c1915;--mut:#6a6254;--edge:#d6ccb8;--s0:#fbf8f1;--s1:#e8e0cf;--s2:#ece5d6;--gbg:#211d19}
+.big main,.big .sh{zoom:1.12}
+.noanim *,.noanim *::before,.noanim *::after{animation:none!important;transition:none!important}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Barlow,system-ui,sans-serif;overflow-x:clip}
+.band{padding-block:clamp(20px,4vw,44px);padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
+h1,h2,.fig b{font-family:'Barlow Condensed',Barlow,sans-serif;line-height:1.05;margin:0}
+button{font:inherit;cursor:pointer}
+:focus-visible{outline:3px solid var(--red);outline-offset:2px}
+.btn{min-height:44px;padding:0 18px;border-radius:999px;border:2px solid var(--ink);background:none;color:var(--ink);font-weight:600}
+.btn.red{background:var(--red);border-color:var(--red);color:#fff}
+.btn.dark{border-color:var(--cink);color:var(--cink)}
+.wrap{max-width:560px;margin:auto}
+[hidden]{display:none!important}
+html{scroll-padding-top:84px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+<script>try{const s=JSON.parse(localStorage.getItem('darts-wm-settings')||'{}'),r=document.documentElement;if(s.look==='light'||(s.look==='auto'&&matchMedia('(prefers-color-scheme: light)').matches))r.dataset.look='light';const a={orange:'#e8731c',blue:'#2f6fdf',pink:'#e0387d',lila:'#7b4fd6'}[s.acc];if(a)r.style.setProperty('--red',a);if(s.size==='b')r.classList.add('big');if(s.anim==='0')r.classList.add('noanim')}catch(e){}</script>
+</head>
+<body>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="dart" viewBox="0 0 24 24">
+    <path d="M1.5 22.5 9 15" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/>
+    <path d="M9 15 14.5 9.5" stroke="currentColor" stroke-width="3.6" stroke-linecap="round"/>
+    <path d="M14.5 9.5 18 6" stroke="currentColor" stroke-width="1.3"/>
+    <path d="M17 7 17.6 1.2 22.8 1.2Z M17 7 22.8 6.4 22.8 1.2Z" fill="currentColor"/>
+  </symbol>
+</svg>
+
+<style>
+.top{position:sticky;top:0;z-index:6;background:color-mix(in srgb,var(--bg) 94%,transparent);border-bottom:1px solid var(--edge)}
+.top .wrap{display:flex;align-items:center;gap:10px;padding:8px max(5vw,16px)}
+.top svg.board{width:38px;height:38px;flex:none}
+.top svg.board text{display:none}
+.top .tt{line-height:1.15}
+.top .tt b{display:block;font:800 italic 22px/1.05 'Barlow Condensed',sans-serif}
+.top .tt span{font-size:13px;color:var(--mut)}
+.tbtn{margin-left:auto;display:flex;gap:8px;flex:none}
+.qbtn svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linejoin:round;stroke-linecap:round;display:block;margin:auto}
+.qbtn{flex:none;width:44px;height:44px;border-radius:50%;border:2px solid var(--edge);background:var(--s1);color:var(--ink);font:800 21px/1 'Barlow Condensed',sans-serif}
+.bnav{position:fixed;left:0;right:0;bottom:0;z-index:7;background:var(--s2);border-top:1px solid var(--edge);padding:6px max(2vw,6px) calc(6px + env(safe-area-inset-bottom,0px))}
+.bnav .wrap{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:2px}
+.bnav button{background:none;border:0;color:var(--mut);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;min-height:54px;font:600 13px/1 Barlow,sans-serif;border-radius:12px;padding:4px 0}
+.bnav svg{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linejoin:round;stroke-linecap:round}
+.bnav button.sel{color:var(--ink);background:color-mix(in srgb,var(--red) 18%,transparent)}
+.bnav button.sel svg{stroke:var(--red)}
+body{padding-bottom:calc(84px + env(safe-area-inset-bottom,0px))}
+.pg{padding-top:16px}
+.ph{display:flex;align-items:center;gap:12px;margin:0 0 4px}
+.pt{font:800 italic clamp(34px,8vw,44px)/1.05 'Barlow Condensed',sans-serif;margin:0}
+.hq{margin-left:auto;flex:none;min-height:40px;border-radius:999px;border:2px solid var(--edge);background:none;color:var(--mut);font-weight:600;font-size:14px;padding:0 14px}
+.kick{margin:0 0 2px;color:var(--red);font-weight:600;font-size:15px}
+.sec{font:800 italic 24px/1 'Barlow Condensed',sans-serif;margin:24px 0 10px}
+.tiles{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.tile{text-align:left;background:var(--s1);border:2px solid var(--edge);border-radius:14px;padding:12px 14px;color:var(--ink);min-height:100px;display:flex;flex-direction:column;justify-content:space-between}
+.tile span{font-size:14px;color:var(--mut)}
+.tile b{font:800 clamp(30px,8vw,40px)/1.05 'Barlow Condensed',sans-serif}
+.tile small{font-size:13px;color:var(--mut)}
+.tile small.g{color:var(--grn);font-weight:600}
+.seg{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:4px;background:var(--s1);border-radius:999px;padding:4px;margin:10px 0 18px}
+.seg button{min-height:42px;border:0;border-radius:999px;background:none;color:var(--mut);font-weight:600;font-size:15px;padding:0 4px}
+.seg button.sel{background:var(--ink);color:var(--bg)}
+.more{margin-top:22px;border-top:1px solid var(--edge)}
+.more summary{cursor:pointer;min-height:50px;display:flex;align-items:center;font:800 italic 22px/1 'Barlow Condensed',sans-serif}
+.plan-intro{color:var(--mut);font-size:15px;margin:0 0 6px}
+.av{flex:none;display:grid;place-items:center;width:46px;height:46px;border-radius:50%;padding:3px;background:var(--f,linear-gradient(#555,#333))}
+.av b{display:grid;place-items:center;width:100%;height:100%;border-radius:50%;background:#1b1b1b;color:#f3ead6;font:800 italic 17px/1 'Barlow Condensed',sans-serif}
+.av.big{width:76px;height:76px;padding:4px}
+.av.big b{font-size:28px}
+.pp{display:flex;align-items:center;gap:14px;margin-bottom:10px}
+.pp h3{margin:0 0 2px!important}
+.pp .nick{margin:0;font-style:italic;color:#6b6250}
+.facts{display:grid;grid-template-columns:auto minmax(0,1fr);gap:6px 14px;margin:6px 0 12px;font-size:15px}
+.facts dt{color:#6b6250}
+.facts dd{margin:0;font-weight:600}
+.sh.long{max-height:86vh;overflow-y:auto}
+.help h4{font:800 italic 21px/1.1 'Barlow Condensed',sans-serif;margin:16px 0 4px}
+.help p{font-size:16px!important}
+</style>
+<header class="top">
+  <div class="wrap">
+    <svg class="board" id="board" viewBox="-200 -200 400 400" aria-hidden="true"></svg>
+    <div class="tt"><b>Darts-WM Bingo</b><span id="top-sub">Ally Pally · 11.12.2026 – 3.1.2027</span></div>
+    <div class="tbtn"><button class="qbtn" id="sbtn" type="button" aria-label="Einstellungen"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="3.2"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></svg></button><button class="qbtn" id="qbtn" type="button" aria-label="So funktioniert's">?</button></div>
+  </div>
+</header>
+
+<style>
+.lead{margin:0 0 12px;color:var(--mut);font-size:15px}
+.lead b{color:var(--ink);font-weight:600}
+.who{display:flex;align-items:center;gap:10px;margin:0 0 16px;max-width:340px}
+.who label{font-size:14px;color:var(--mut);flex:none}
+.who input,.pl input{flex:1;width:100%;min-height:46px;font:600 16px Barlow,sans-serif;color:var(--ink);background:var(--s1);border:2px solid var(--edge);border-radius:10px;padding:0 12px}
+.who input:focus,.pl input:focus{border-color:var(--red);outline:none}
+.stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-bottom:14px}
+.fig b{display:block;font-size:clamp(32px,8vw,44px);font-weight:800}
+.fig span{font-size:13px;color:var(--mut);line-height:1.2;display:block}
+.fig.hot b{color:var(--grn)}
+.grid{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:clamp(4px,1.2vw,8px);padding:clamp(6px,1.6vw,10px);background:var(--gbg);border-radius:14px;box-shadow:0 0 0 2px var(--edge),0 18px 40px #000a}
+.grid.g4{grid-template-columns:repeat(4,minmax(0,1fr));gap:clamp(5px,1.4vw,9px)}
+.c{position:relative;aspect-ratio:1;border:0;border-radius:8px;background:var(--card);color:var(--cink);font:600 clamp(13px,2.8vw,16px)/1.05 'Barlow Condensed',sans-serif;padding:11px 3px 5px;display:flex;align-items:center;justify-content:center;text-align:center;hyphens:auto;-webkit-hyphens:auto;transition:background .2s,transform .1s}
+.g4 .c{font-size:clamp(14px,3.6vw,19px);padding:13px 5px 6px}
+.c:active{transform:scale(.95)}
+.c em{font-style:normal;color:var(--red)}
+.c.on em,.c.ln em{color:#fff;text-decoration:underline}
+.dots{position:absolute;top:5px;left:6px;display:flex;gap:3px}
+.dots i{width:5px;height:5px;border-radius:50%;background:var(--red)}
+.c.on{background:var(--red);color:#fff}
+.c.on .dots i{background:#fff}
+.c.free{background:#1c1c1c;color:#f3ead6;box-shadow:inset 0 0 0 2px var(--red);font-size:clamp(15px,3.4vw,19px);font-weight:800;font-style:italic}
+.c.ln,.c.free.ln{background:var(--grn);color:#fff;box-shadow:none}
+.c .dart{position:absolute;right:3px;bottom:3px;width:clamp(14px,3.6vw,20px);height:clamp(14px,3.6vw,20px);color:#fff;opacity:.55}
+.key{font-size:13px;color:var(--mut);margin:10px 2px 0;display:flex;flex-wrap:wrap;gap:4px 14px}
+.key span{display:inline-flex;align-items:center;gap:5px}
+.key i{display:inline-flex;gap:2px}
+.key i::before,.key i::after,.key em{content:"";width:5px;height:5px;border-radius:50%;background:var(--red);display:inline-block}
+.key .l1 i::after,.key .l1 em{display:none}
+.key .l2 em{display:none}
+.key .sw{width:12px;height:12px;border-radius:3px;display:inline-block}
+.acts{display:flex;flex-wrap:wrap;gap:10px;margin-top:18px}
+.days{display:flex;gap:8px;overflow-x:auto;scroll-snap-type:x proximity;padding:8px 2px 10px;margin-bottom:6px;scrollbar-width:thin}
+.day{flex:none;scroll-snap-align:center;min-width:66px;min-height:58px;border-radius:12px;background:var(--s1);border:2px solid var(--edge);color:var(--ink);display:flex;flex-direction:column;align-items:center;justify-content:center;font:600 15px/1.15 'Barlow Condensed',sans-serif;position:relative;padding:4px 8px}
+.day small{font-size:13px;color:var(--mut);font-family:Barlow,sans-serif;font-weight:400}
+.day.now{border-color:var(--red)}
+.day.sel{background:var(--red);border-color:var(--red);color:#fff}
+.day.sel small{color:#fff}
+.day:disabled{opacity:.35;cursor:default}
+.day .bg{position:absolute;top:-6px;right:-4px;min-width:20px;height:20px;border-radius:10px;background:var(--grn);color:#fff;font:600 13px/20px Barlow,sans-serif;padding:0 5px}
+.note{background:var(--s1);border-left:4px solid var(--red);border-radius:6px;padding:10px 14px;margin:0 0 14px;font-size:15px}
+.note b{font-weight:600}
+.vs{display:flex;align-items:baseline;flex-wrap:wrap;gap:4px 12px;margin:0 0 14px;font:800 italic clamp(30px,7.5vw,42px)/1.05 'Barlow Condensed',sans-serif}
+.vs small{font:600 18px Barlow,sans-serif;color:var(--red);font-style:normal}
+</style>
+
+<main>
+<!-- Heute -->
+<section id="p-home" aria-labelledby="h-title">
+  <div class="band pg">
+    <div class="wrap">
+      <p class="kick" id="h-date"></p>
+      <h2 class="pt" id="h-title">Heute</h2>
+      <p class="lead" id="h-sub"></p>
+      <div class="next" id="next"></div>
+      <div class="tasks" id="tasks"></div>
+      <h3 class="sec">Dein Stand</h3>
+      <div class="tiles" id="tiles"></div>
+    </div>
+  </div>
+</section>
+
+<!-- Ganze WM -->
+<section id="p-wm" aria-labelledby="wm-h" hidden>
+  <div class="band pg">
+    <div class="wrap">
+      <div class="ph"><h2 class="pt" id="wm-h">Ganze WM</h2><button class="hq" type="button" data-help="wm">So geht's</button></div>
+      <p class="lead">Eine Karte bis zum Finale am 3. Januar. Karte <b id="wm-seed">#</b></p>
+      <div class="who">
+        <label for="name">Dein Name</label>
+        <input id="name" type="text" maxlength="24" placeholder="für „Stand kopieren“" autocomplete="nickname">
+      </div>
+      <div class="stats">
+        <div class="fig"><b id="wm-n">0/24</b><span>Felder getroffen</span></div>
+        <div class="fig" id="wm-bf"><b id="wm-b">0</b><span id="wm-bl">Bingos</span></div>
+        <div class="fig"><b id="wm-d">–</b><span id="wm-dl">Tage bis zum Finale</span></div>
+      </div>
+      <div class="grid" id="wm-grid" data-k="wm" role="group" aria-label="Bingo-Karte für die ganze WM"></div>
+      <p class="key"><span class="l1"><i></i><em></em> leicht</span><span class="l2"><i></i><em></em> mittel</span><span class="l3"><i></i><em></em> schwer</span><span><b class="sw" style="background:var(--red)"></b> passiert</span><span><b class="sw" style="background:var(--grn)"></b> Bingo-Reihe</span></p>
+      <div class="acts">
+        <button class="btn red" id="wm-copy" type="button">Stand kopieren</button>
+        <button class="btn" id="wm-new" type="button">Neue Karte</button>
+      </div>
+      <details class="more"><summary>Dein Verlauf</summary><ul class="hist" id="wm-hist"></ul></details>
+    </div>
+  </div>
+</section>
+
+<!-- Spieltag -->
+<section id="p-day" aria-labelledby="day-h" hidden>
+  <div class="band pg">
+    <div class="wrap">
+      <div class="ph"><h2 class="pt" id="day-h">Spieltag</h2><button class="hq" type="button" data-help="day">So geht's</button></div>
+      <div class="days" id="days" role="group" aria-label="Spieltage"></div>
+      <p class="note" id="day-note"></p>
+      <div class="stats">
+        <div class="fig"><b id="day-n">0/24</b><span>Felder an dem Tag</span></div>
+        <div class="fig" id="day-bf"><b id="day-b">0</b><span id="day-bl">Bingos an dem Tag</span></div>
+        <div class="fig"><b id="day-tot">0</b><span id="day-totl">Bingos insgesamt</span></div>
+      </div>
+      <div class="grid" id="day-grid" data-k="day" role="group" aria-label="Bingo-Karte des Spieltags"></div>
+      <p class="key"><span class="l1"><i></i><em></em> leicht</span><span class="l2"><i></i><em></em> mittel</span><span class="l3"><i></i><em></em> schwer</span><span><b class="sw" style="background:var(--red)"></b> passiert</span><span><b class="sw" style="background:var(--grn)"></b> Bingo-Reihe</span></p>
+      <div class="acts">
+        <button class="btn red" id="day-copy" type="button">Stand kopieren</button>
+        <button class="btn" id="day-mix" type="button">Karte neu mischen</button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Match -->
+<section id="p-match" aria-labelledby="match-h" hidden>
+  <div class="band pg">
+    <div class="wrap">
+      <div class="ph"><h2 class="pt" id="match-h">Match</h2><button class="hq" type="button" data-help="match">So geht's</button></div>
+      <div class="seg" id="seg" role="group" aria-label="Ansicht">
+        <button type="button" class="sel" data-mv="card" aria-pressed="true">Karte</button>
+        <button type="button" data-mv="plan" aria-pressed="false">Spielplan</button>
+        <button type="button" data-mv="hist" aria-pressed="false">Verlauf</button>
+      </div>
+      <div id="mv-card">
+        <p class="vs" id="vs"></p>
+        <div class="tip" id="tip"></div>
+        <div class="stats">
+          <div class="fig"><b id="match-n">0/16</b><span>Felder getroffen</span></div>
+          <div class="fig" id="match-bf"><b id="match-b">0</b><span id="match-bl">Bingos</span></div>
+          <div class="fig"><b id="match-tot">–</b><span id="match-totl">Tipps richtig</span></div>
+        </div>
+        <div class="grid g4" id="match-grid" data-k="match" role="group" aria-label="Bingo-Karte des Matches"></div>
+        <p class="key"><span class="l1"><i></i><em></em> leicht</span><span class="l2"><i></i><em></em> mittel</span><span class="l3"><i></i><em></em> schwer</span><span><b class="sw" style="background:var(--red)"></b> passiert</span><span><b class="sw" style="background:var(--grn)"></b> Bingo-Reihe</span></p>
+        <div class="acts">
+          <button class="btn red" id="match-copy" type="button">Stand kopieren</button>
+          <button class="btn" id="match-next" type="button">Anderes Match wählen</button>
+        </div>
+      </div>
+      <div id="mv-plan" hidden>
+        <p class="plan-intro" id="plan-h">Tipp ein Match an, und seine Karte ist fertig. Fest steht nur der Start jeder Session, die Zeiten danach sind geschätzt.</p>
+        <div id="plan"></div>
+        <details class="more">
+          <summary>Match nicht im Plan?</summary>
+          <p class="plan-intro">Trag die zwei Spieler selbst ein. Für das Album reicht meist der Nachname.</p>
+          <form id="form" autocomplete="off">
+            <div class="pl">
+              <div><label for="pa">Spieler 1</label><input id="pa" type="text" maxlength="30" placeholder="z. B. Littler"></div>
+              <span class="x">vs.</span>
+              <div><label for="pb">Spieler 2</label><input id="pb" type="text" maxlength="30" placeholder="z. B. Kist"></div>
+            </div>
+            <button class="btn red" type="submit" style="margin-top:14px">Neue Karte fürs Match</button>
+          </form>
+        </details>
+      </div>
+      <div id="mv-hist" hidden>
+        <ul class="hist" id="match-hist"></ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Album -->
+<section id="p-album" aria-labelledby="al-h" hidden>
+  <div class="band pg">
+    <div class="wrap">
+      <div class="ph"><h2 class="pt" id="al-h">Album</h2><button class="hq" type="button" data-help="album">So geht's</button></div>
+      <div class="alh"><b id="al-n">0/128</b><span>Spieler gesammelt</span></div>
+      <div class="bar" aria-hidden="true"><i id="al-bar"></i></div>
+      <p class="alc"><span class="sw2 gd"></span><b id="al-g">0</b> Gold <span class="sw2 dm"></span><b id="al-d">0</b> Diamant <span class="sw2 sr"></span><b id="al-s">0</b> Sterne</p>
+      <div class="flt" id="al-f" role="group" aria-label="Filter">
+        <button type="button" class="sel" data-f="all" aria-pressed="true">Alle</button>
+        <button type="button" data-f="miss" aria-pressed="false">Fehlen noch</button>
+        <button type="button" data-f="got" aria-pressed="false">Gesammelt</button>
+        <button type="button" data-f="gold" aria-pressed="false">Gold und Diamant</button>
+        <button type="button" data-f="ger" aria-pressed="false">Deutsche</button>
+      </div>
+      <div id="album"></div>
+      <div class="acts">
+        <button class="btn red" id="al-copy" type="button">Stand kopieren</button>
+      </div>
+      <p class="lead" style="margin-top:18px;font-size:13px">Setzliste und Quali-Wege laut PDC-Feld vom 30.11.2026. Länder, Spitznamen und Titel ohne Gewähr.</p>
+    </div>
+  </div>
+</section>
+</main>
+
+<style>
+.info{background:var(--s1);border-top:2px solid var(--edge)}
+.info .two{max-width:900px;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:28px}
+h2{font-size:30px;font-weight:800;font-style:italic;margin-bottom:10px}
+.info p{margin:0 0 10px;max-width:60ch}
+.info p b{color:var(--ink)}
+.hist{list-style:none;margin:0;padding:0}
+.hist li{display:flex;flex-wrap:wrap;gap:2px 12px;padding:9px 0;border-bottom:1px solid var(--edge)}
+.hist time{flex:none;width:7.2em;color:var(--mut);font-size:14px;padding-top:2px}
+.hist b{font-weight:600;flex:1 1 10em}
+.hist .m{color:var(--mut);font-size:15px}
+.hist .g{color:var(--grn);font-weight:600}
+.hist .empty{color:var(--mut)}
+.pl{display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);gap:10px;align-items:end}
+.pl label{display:block;font-size:14px;color:var(--mut);margin-bottom:4px}
+.pl .x{font:800 italic 22px 'Barlow Condensed',sans-serif;color:var(--red);padding-bottom:10px}
+.foot{font-size:13px;color:var(--mut);text-align:center}
+.next{background:var(--s1);border-radius:14px;padding:12px 12px 10px;margin:0 0 20px}
+.next h3{font:800 italic 22px/1 'Barlow Condensed',sans-serif;margin:2px 4px 2px}
+.next .hint{font-size:13px;color:var(--mut);margin:8px 4px 0}
+.nm{display:grid;grid-template-columns:5.2em minmax(0,1fr) auto;align-items:center;gap:10px;width:100%;min-height:56px;text-align:left;background:var(--s0);border:2px solid var(--edge);border-radius:12px;color:var(--ink);padding:8px 10px;margin-top:8px}
+.nm .t{font-size:13px;color:var(--mut);line-height:1.25}
+.nm .p{font-weight:600;line-height:1.25}
+.nm .p small{color:var(--red);font-weight:600;font-size:14px}
+.nm .go{background:var(--red);color:#fff;border-radius:999px;padding:5px 12px;font-weight:600;font-size:14px;white-space:nowrap}
+.nm.live{border-color:var(--red)}
+.nm.live .t{color:var(--red);font-weight:600}
+.nm.cur .go{background:var(--grn)}
+.nm.done .go{background:none;color:var(--mut);padding:0;font-weight:400}
+.nm.done .go.g{color:var(--grn);font-weight:600}
+.nm.past{opacity:.62}
+.pd{border-top:1px solid var(--edge)}
+.pd summary{cursor:pointer;min-height:48px;display:flex;align-items:center;gap:10px;font:800 italic 21px/1.1 'Barlow Condensed',sans-serif;padding:6px 0}
+.pd summary span{font:400 14px Barlow,sans-serif;color:var(--mut);margin-left:auto}
+.pd .ses{font-size:14px;color:var(--mut);margin:10px 0 0}
+.pd .tbd{color:var(--mut);font-size:15px;margin:0 0 12px}
+.pd[open]{padding-bottom:14px}
+.pick{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:8px}
+.pick button{min-height:50px;border-radius:10px;border:2px solid #c9bd9f;background:#f7f0e0;color:var(--cink);font-weight:600;padding:6px 8px;line-height:1.2}
+.pick button.sel{background:var(--red);border-color:var(--red);color:#fff}
+.alh{display:flex;align-items:baseline;gap:10px;flex-wrap:wrap}
+.alh b{font:800 clamp(48px,12vw,64px)/1 'Barlow Condensed',sans-serif}
+.alh span{color:var(--mut)}
+.bar{height:12px;background:var(--s1);border-radius:6px;overflow:hidden;margin:10px 0 8px}
+.bar i{display:block;height:100%;width:0;background:var(--red);border-radius:6px;transition:width .4s}
+.alc{display:flex;align-items:center;gap:6px;flex-wrap:wrap;margin:0;color:var(--mut)}
+.alc b{color:var(--ink);font-weight:600}
+.sw2{width:14px;height:14px;border-radius:4px;display:inline-block;margin-left:6px}
+.sw2:first-child{margin-left:0}
+.sw2.gd{background:linear-gradient(160deg,#f8dc85,#d9a332)}
+.sw2.dm{background:linear-gradient(160deg,#f2fbfd,#a6d8e6)}
+.flt{display:flex;gap:8px;overflow-x:auto;margin:16px 0 4px;padding-bottom:4px}
+.flt button{flex:none;min-height:44px;border-radius:999px;border:2px solid var(--edge);background:var(--s1);color:var(--ink);padding:0 14px;font-weight:600}
+.flt button.sel{background:var(--ink);border-color:var(--ink);color:var(--bg)}
+#album .pd summary b{font:400 14px Barlow,sans-serif;color:var(--mut);margin-left:auto}
+#album .pd summary b.full{color:var(--grn);font-weight:600}
+.ag{display:grid;grid-template-columns:repeat(auto-fill,minmax(96px,1fr));gap:8px;padding:6px 0 14px}
+.pc{position:relative;min-height:116px;border-radius:12px;border:2px dashed var(--edge);background:var(--s0);color:var(--mut);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;padding:10px 6px;text-align:center;font:600 16px/1.12 'Barlow Condensed',sans-serif}
+.pc .ini{width:42px;height:42px;border-radius:50%;display:grid;place-items:center;background:#242424;color:#6f685c;font:800 italic 18px/1 'Barlow Condensed',sans-serif}
+.pc .st{font:600 13px/1 Barlow,sans-serif;opacity:.85}
+.pc.l1{border:2px solid var(--card);background:var(--card);color:var(--cink)}
+.pc.l1 .ini{background:var(--red);color:#fff}
+.pc.l2{border:2px solid #e6b94a;background:linear-gradient(160deg,#f8dc85,#d9a332);color:#2a1d05}
+.pc.l2 .ini{background:#2a1d05;color:#f8dc85}
+.pc.l3{border:2px solid #e8f7fb;background:linear-gradient(160deg,#f2fbfd,#a6d8e6);color:#0b2a33}
+.pc.l3 .ini{background:#0b2a33;color:#e8f7fb}
+.nm .ab{display:block;font-size:13px;color:var(--red);font-weight:600;margin-top:2px}
+.tasks{background:var(--s1);border-radius:14px;padding:12px 14px;margin:0 0 16px}
+.tasks h3{display:flex;align-items:baseline;gap:8px;font:800 italic 22px/1 'Barlow Condensed',sans-serif;margin:2px 0 8px}
+.tasks h3 span{margin-left:auto;font:600 15px Barlow,sans-serif;color:var(--mut)}
+.tasks h3 span.full{color:#e6b94a}
+.tasks ul{list-style:none;margin:0;padding:0}
+.tasks li{display:grid;grid-template-columns:22px minmax(0,1fr) auto;gap:10px;align-items:center;padding:8px 0;border-top:1px solid var(--edge)}
+.tasks .ck{width:20px;height:20px;border-radius:50%;border:2px solid var(--mut)}
+.tasks li.done .ck{background:var(--grn);border-color:var(--grn);box-shadow:inset 0 0 0 3px var(--s1)}
+.tasks li.done .tx{color:var(--mut);text-decoration:line-through}
+.tasks .pr{font-size:14px;color:var(--mut)}
+.tasks .hint{font-size:13px;color:var(--mut);margin:8px 0 0}
+.day .sr{position:absolute;top:-7px;left:-4px;width:20px;height:20px;border-radius:50%;background:#e6b94a;color:#2a1d05;font:13px/20px Barlow,sans-serif;text-align:center}
+.sw2.sr{background:#e6b94a;border-radius:50%}
+.tip{background:var(--s1);border-radius:14px;padding:12px 14px;margin:-4px 0 16px}
+.tip p{margin:0;font-size:15px}
+.tip .q{color:var(--mut)}
+.tip .q b,.tip p b{color:var(--ink);font-weight:600}
+.tip .ok{color:var(--grn);font-weight:600}
+.tip .no{color:var(--red);font-weight:600}
+.tb{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:8px;margin-top:10px}
+.tb button{min-height:46px;border-radius:10px;border:2px solid var(--edge);background:var(--s0);color:var(--ink);font-weight:600;padding:4px 8px;line-height:1.2}
+.tb button.sel{background:var(--red);border-color:var(--red);color:#fff}
+.lnk{background:none;border:0;color:var(--mut);text-decoration:underline;padding:0 2px;min-height:auto;font-size:14px}
+.hb{display:inline-flex;gap:6px;margin-left:4px;vertical-align:middle}
+.hb button{min-height:36px;border-radius:8px;border:2px solid var(--edge);background:var(--s0);color:var(--ink);font-size:14px;font-weight:600;padding:0 10px}
+.pc .tk{position:absolute;top:6px;right:6px;width:22px;height:22px;border-radius:50%;background:var(--grn);color:#fff;font:600 14px/22px Barlow,sans-serif}
+.vsl{text-align:center;font:800 italic 20px 'Barlow Condensed',sans-serif;color:var(--red);margin:8px 0!important}
+#pky:disabled{opacity:.4;cursor:default}
+</style>
+
+<style>
+.ov{position:fixed;inset:0;background:#000b;display:flex;align-items:flex-end;justify-content:center;z-index:10}
+.sh{width:100%;max-width:560px;background:var(--card);color:var(--cink);border-radius:18px 18px 0 0;padding:22px 20px max(22px,env(safe-area-inset-bottom,0px));animation:up .22s ease-out}
+.sh .tier{font-size:14px;color:#6b6250;margin:0 0 4px}
+.sh h3{font:800 30px/1.05 'Barlow Condensed',sans-serif;margin:0 0 10px}
+.sh p{margin:0 0 6px;font-size:17px}
+.sh .when{font-size:14px;color:#6b6250}
+.sh .row{display:flex;flex-wrap:wrap;gap:10px;margin-top:18px}
+@keyframes up{from{transform:translateY(40px);opacity:0}}
+.cel{position:fixed;inset:0;display:flex;align-items:center;justify-content:center;z-index:20;background:#000a}
+.cel div{background:var(--grn);color:#fff;text-align:center;padding:26px 40px;border-radius:18px;transform:rotate(-4deg);animation:pop .4s cubic-bezier(.2,1.6,.4,1);box-shadow:0 20px 60px #000}
+.cel b{display:block;font:800 italic clamp(60px,18vw,110px)/1 'Barlow Condensed',sans-serif}
+.cel span{font-size:17px;font-weight:600}
+@keyframes pop{from{transform:rotate(-4deg) scale(.3);opacity:0}}
+.toast{position:fixed;left:50%;bottom:calc(84px + env(safe-area-inset-bottom,0px));transform:translateX(-50%);background:var(--ink);color:var(--bg);padding:10px 18px;border-radius:16px;text-align:center;font-weight:600;z-index:9;max-width:calc(100% - 32px)}
+</style>
+<div class="ov" id="ov" hidden>
+  <div class="sh" role="dialog" aria-modal="true" aria-labelledby="st">
+    <p class="tier" id="stier"></p>
+    <h3 id="st"></h3>
+    <p id="sd"></p>
+    <p class="when" id="swhen"></p>
+    <div class="row">
+      <button class="btn red" id="sgo" type="button"></button>
+      <button class="btn dark" id="sx" type="button">Schließen</button>
+    </div>
+  </div>
+</div>
+<div class="ov" id="cf" hidden>
+  <div class="sh" role="dialog" aria-modal="true" aria-labelledby="cft">
+    <h3 id="cft">Sicher?</h3>
+    <p id="cfd"></p>
+    <div class="row">
+      <button class="btn red" id="cfy" type="button">Ja</button>
+      <button class="btn dark" id="cfn" type="button">Abbrechen</button>
+    </div>
+  </div>
+</div>
+<div class="ov" id="pk" hidden>
+  <div class="sh" role="dialog" aria-modal="true" aria-labelledby="pkt">
+    <h3 id="pkt">Wer spielt?</h3>
+    <p>Tipp an, wer sein Erstrundenmatch gewonnen hat. Das merkt sich die Seite für später.</p>
+    <div class="pick" id="pka"></div>
+    <p class="vsl">vs.</p>
+    <div class="pick" id="pkb"></div>
+    <div class="row">
+      <button class="btn red" id="pky" type="button" disabled>Bingo starten</button>
+      <button class="btn dark" id="pkn" type="button">Abbrechen</button>
+    </div>
+  </div>
+</div>
+<div class="ov" id="ps" hidden>
+  <div class="sh long" role="dialog" aria-modal="true" aria-labelledby="psn">
+    <div class="pp">
+      <span class="av big" id="ps-av" aria-hidden="true"></span>
+      <div><p class="tier" id="pst"></p><h3 id="psn"></h3><p class="nick" id="psk"></p></div>
+    </div>
+    <dl class="facts" id="psf"></dl>
+    <p class="when" id="psw"></p>
+    <div class="row">
+      <button class="btn red" id="psgo" type="button">Bingo für sein Erstrundenmatch</button>
+      <button class="btn dark" id="psx" type="button">Schließen</button>
+    </div>
+  </div>
+</div>
+<div class="ov" id="help" hidden>
+  <div class="sh long help" role="dialog" aria-modal="true" aria-labelledby="help-h">
+    <h3 id="help-h">So funktioniert's</h3>
+    <p>Vier Bingo-Spiele zur Darts-WM, unten in der Leiste. Gespeichert wird alles in deinem Browser.</p>
+    <h4 id="help-home">Heute</h4>
+    <p>Dein Startpunkt: das nächste Match mit einem Tipp zur Karte, deine drei Tagesaufgaben und dein Stand in allen Spielen.</p>
+    <h4 id="help-wm">Ganze WM</h4>
+    <p>Eine Karte mit 24 Feldern für das ganze Turnier. Passiert etwas, tippst du aufs Feld und hakst es ab. Fünf in einer Reihe, Spalte oder Diagonale sind ein Bingo, alle Felder ein Blackout.</p>
+    <h4 id="help-day">Spieltag</h4>
+    <p>Jeden der 20 Spieltage eine neue Karte. Es zählt nur, was an dem Tag passiert. Matches nach Mitternacht gehören zum Vortag. Vergangene Tage kannst du nachtragen.</p>
+    <h4 id="help-match">Match</h4>
+    <p>Eine kleine 4 × 4-Karte pro Match. Wähl das Match im Spielplan, tipp vor dem ersten Haken den Sieger und trag nach dem Match ein, wer gewonnen hat.</p>
+    <h4 id="help-album">Album</h4>
+    <p>Hakst du in einem Match mindestens ein Feld ab, kommen beide Spieler ins Album. Mit Bingo wird ihre Karte Gold, mit Blackout Diamant. Für einen richtig getippten Sieger gibt es einen grünen Haken. Tipp auf eine Karte für den Steckbrief.</p>
+    <h4>Zeichen auf den Karten</h4>
+    <p>Punkte oben links zeigen, wie schwer ein Feld ist: einer leicht, zwei mittel, drei schwer. Rot heißt passiert, grün gehört zu einer fertigen Bingo-Reihe.</p>
+    <div class="row"><button class="btn dark" id="hx" type="button">Alles klar</button></div>
+  </div>
+</div>
+<div class="ov" id="set" hidden>
+  <div class="sh long" role="dialog" aria-modal="true" aria-labelledby="set-h">
+    <h3 id="set-h">Einstellungen</h3>
+    <h4 class="sh4">Aussehen</h4>
+    <p class="sl">Farbmodus</p>
+    <div class="opt" data-k="look"><button type="button" data-v="dark">Dunkel</button><button type="button" data-v="light">Hell</button><button type="button" data-v="auto">Wie Gerät</button></div>
+    <p class="sl">Akzentfarbe</p>
+    <div class="opt acc" data-k="acc"><button type="button" data-v="red" style="--c:#e0362b">Rot</button><button type="button" data-v="orange" style="--c:#e8731c">Orange</button><button type="button" data-v="blue" style="--c:#2f6fdf">Blau</button><button type="button" data-v="pink" style="--c:#e0387d">Pink</button><button type="button" data-v="lila" style="--c:#7b4fd6">Lila</button></div>
+    <p class="sl">Schriftgröße</p>
+    <div class="opt" data-k="size"><button type="button" data-v="n">Normal</button><button type="button" data-v="b">Groß</button></div>
+    <h4 class="sh4">Spiel</h4>
+    <p class="sl">Große Bingo-Einblendung</p>
+    <div class="opt" data-k="cel"><button type="button" data-v="1">An</button><button type="button" data-v="0">Aus</button></div>
+    <p class="sl">Kurze Meldungen unten</p>
+    <div class="opt" data-k="toast"><button type="button" data-v="1">An</button><button type="button" data-v="0">Aus</button></div>
+    <p class="sl">Animationen</p>
+    <div class="opt" data-k="anim"><button type="button" data-v="1">An</button><button type="button" data-v="0">Aus</button></div>
+    <p class="sl">Beim Öffnen starten mit</p>
+    <div class="opt" data-k="start"><button type="button" data-v="home">Heute</button><button type="button" data-v="wm">Ganze WM</button><button type="button" data-v="day">Spieltag</button><button type="button" data-v="match">Match</button><button type="button" data-v="album">Album</button></div>
+    <h4 class="sh4">Profil</h4>
+    <label class="sl" for="set-name">Dein Name, erscheint beim Teilen</label>
+    <input id="set-name" class="sin" type="text" maxlength="24" autocomplete="nickname" placeholder="Dein Name">
+    <h4 class="sh4">Spielstand</h4>
+    <p>Alles wird nur in diesem Browser gespeichert. Mit dem Sicherungscode nimmst du deinen Stand auf ein anderes Gerät mit.</p>
+    <div class="row"><button class="btn red" id="bk-copy" type="button">Sicherungscode kopieren</button></div>
+    <label class="sl" for="bk-in">Sicherungscode von einem anderen Gerät</label>
+    <textarea id="bk-in" class="sin" rows="3" placeholder="Code hier einfügen"></textarea>
+    <div class="row"><button class="btn dark" id="bk-load" type="button">Spielstand laden</button></div>
+    <div class="row" style="margin-top:26px"><button class="btn dark" id="reset" type="button">Alles zurücksetzen</button><button class="btn red" id="setx" type="button">Fertig</button></div>
+  </div>
+</div>
+<style>
+#cf{z-index:12}
+.sh4{font:800 italic 22px/1.1 'Barlow Condensed',sans-serif;margin:22px 0 6px;padding-top:14px;border-top:1px solid #d6ccb4}
+.sl{display:block;font-size:14px!important;color:#6b6250;margin:12px 0 6px!important}
+.opt{display:flex;flex-wrap:wrap;gap:8px}
+.opt button{min-height:44px;border-radius:999px;border:2px solid #c9bd9f;background:#f7f0e0;color:var(--cink);font-weight:600;padding:0 14px;display:inline-flex;align-items:center;gap:8px}
+.opt button.sel{background:var(--cink);border-color:var(--cink);color:#f7f0e0}
+.opt.acc button::before{content:"";width:16px;height:16px;border-radius:50%;background:var(--c);box-shadow:0 0 0 2px #fff8}
+.sin{width:100%;min-height:46px;font:600 16px Barlow,sans-serif;color:var(--cink);background:#fffaf0;border:2px solid #c9bd9f;border-radius:10px;padding:10px 12px;resize:vertical}
+.sin:focus{border-color:var(--red);outline:none}
+#bk-in{font:400 14px/1.4 ui-monospace,monospace}
+</style>
+<div class="cel" id="cel" hidden><div><b id="celt">Bingo!</b><span id="cels"></span></div></div>
+<div class="toast" id="toast" role="status" hidden></div>
+
+<nav class="bnav" aria-label="Bereiche">
+  <div class="wrap">
+    <button type="button" id="t-home" data-h="heute" class="sel" aria-current="page"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3.5 11 12 4l8.5 7v9h-5.5v-6h-6v6H3.5z"/></svg>Heute</button>
+    <button type="button" id="t-wm" data-h="wm"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4h10v5a5 5 0 0 1-10 0zM7 6H4a3 3 0 0 0 3.2 4M17 6h3a3 3 0 0 1-3.2 4M12 14v4M8 21h8M9.5 18h5"/></svg>Ganze WM</button>
+    <button type="button" id="t-day" data-h="spieltag"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="5" width="17" height="15.5" rx="2.5"/><path d="M3.5 10h17M8 3v4M16 3v4"/></svg>Spieltag</button>
+    <button type="button" id="t-match" data-h="match"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><circle cx="12" cy="12" r="4.5"/><circle cx="12" cy="12" r="1"/></svg>Match</button>
+    <button type="button" id="t-album" data-h="album"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="3.5" width="11.5" height="15.5" rx="2"/><path d="M8.5 21h9a2 2 0 0 0 2-2V7.5"/></svg>Album</button>
+  </div>
+</nav>
+
+<script>
+{
+const SH='­';
+const $=id=>document.getElementById(id);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const plain=s=>String(s).split(SH).join('');
+const T={1:'leicht',2:'mittel',3:'schwer'};
+const mkLines=n=>{const L=[],r=[...Array(n).keys()];for(let i=0;i<n;i++){L.push(r.map(j=>i*n+j));L.push(r.map(j=>j*n+i))}L.push(r.map(j=>j*n+j),r.map(j=>j*n+n-1-j));return L};
+const LN={5:mkLines(5),4:mkLines(4)};
+const rng=s=>()=>{s|=0;s=s+0x6D2B79F5|0;let t=Math.imul(s^s>>>15,1|s);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296};
+const hash=s=>{let h=2166136261;for(const c of s){h^=c.charCodeAt(0);h=Math.imul(h,16777619)}return h>>>0};
+const shuf=(a,r=Math.random)=>{for(let i=a.length-1;i>0;i--){const j=Math.floor(r()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
+const ld=(k,ok)=>{try{const d=JSON.parse(localStorage.getItem(k));if(ok(d))return d}catch(e){}return null};
+const sv=(k,o)=>{try{localStorage.setItem(k,JSON.stringify(o))}catch(e){}};
+const fmt=t=>{const d=new Date(t);return d.toLocaleDateString('de-DE',{weekday:'short',day:'numeric',month:'numeric'})+' '+d.toLocaleTimeString('de-DE',{hour:'2-digit',minute:'2-digit'})};
+const fmtD=t=>new Date(t).toLocaleDateString('de-DE',{weekday:'short',day:'numeric',month:'numeric'});
+const KS='darts-wm-settings';
+const SDEF={look:'dark',acc:'red',size:'n',cel:'1',toast:'1',anim:'1',start:'home'};
+const ACC={red:'#e0362b',orange:'#e8731c',blue:'#2f6fdf',pink:'#e0387d',lila:'#7b4fd6'};
+let ST=Object.assign({},SDEF,ld(KS,d=>!!d&&typeof d==='object')||{});
+const mq=window.matchMedia?window.matchMedia('(prefers-color-scheme: light)'):null;
+const applySet=()=>{const r=document.documentElement,lk=ST.look==='auto'?(mq&&mq.matches?'light':'dark'):ST.look;r.dataset.look=lk;r.style.setProperty('--red',ACC[ST.acc]||ACC.red);r.classList.toggle('big',ST.size==='b');r.classList.toggle('noanim',ST.anim==='0')};
+applySet();
+if(mq&&mq.addEventListener)mq.addEventListener('change',()=>{if(ST.look==='auto')applySet()});
+const DART='<svg class="dart" viewBox="0 0 24 24" aria-hidden="true"><use href="#dart"/></svg>';
+
+/* ---------- Ganze WM ---------- */
+const PW=[
+ {id:'l1',t:1,l:'180 zum Auftakt',d:'Ein Spieler wirft gleich in seiner allerersten Aufnahme eines Matches die 180.'},
+ {id:'l2',t:1,l:'150+ Checkout',d:'Ein Leg wird mit einem Rest von 150 Punkten oder mehr ausgecheckt.'},
+ {id:'l3',t:1,l:'3:0 in Runde 1',d:'Ein Erstrundenmatch endet glatt, ohne einen einzigen Satzverlust.'},
+ {id:'l4',t:1,l:'Krimi über 5 Sätze',d:'Ein Match in Runde 1 oder 2 wird erst im fünften, entscheidenden Satz entschieden.'},
+ {id:'l5',t:1,l:'Santa im Publikum',d:'Ein Fan im Weihnachtsmann-Kostüm ist im TV-Bild zu sehen.'},
+ {id:'l6',t:1,l:'Chase the Sun',d:'Die Ally-Pally-Hymne läuft, und die ganze Halle hüpft mit.'},
+ {id:'l7',t:1,l:'Finish aufs Bull',d:'Ein Leg wird mit einem Treffer ins rote Bullseye beendet.'},
+ {id:'l8',t:1,l:'Pfeil fällt raus',d:'Bounce-out: Ein Dart prallt vom Board ab oder fällt heraus und zählt nicht.'},
+ {id:'l9',t:1,l:'Littler in Runde 2',d:'Titelverteidiger Luke Littler übersteht sein erstes Match. Er startet schon am Eröffnungsabend gegen Christian Kist.'},
+ {id:'l10',t:1,l:'Favorit fliegt in Runde 1',d:'Ein Spieler aus den Top 32 der Weltrangliste verliert direkt sein erstes Match.'},
+ {id:'l11',t:1,l:'Fan-Schild im TV',d:'Ein selbstgebasteltes Schild aus dem Publikum schafft es ins Fernsehbild.'},
+ {id:'l12',t:1,l:'100+ Average',d:'Ein Spieler beendet ein Match mit einem Schnitt von über 100 Punkten pro Aufnahme.'},
+ {id:'l13',t:1,l:'3 Match'+SH+'darts vergeben',d:'Ein Spieler lässt mindestens drei Matchdarts liegen, egal ob er am Ende noch gewinnt.'},
+ {id:'l14',t:1,l:'„Stand up“-Gesang',d:'Die Halle stimmt „Stand up if you love the darts“ an.'},
+ {id:'l15',t:1,l:'Leg in 11 Darts',d:'Ein Spieler checkt ein Leg mit 11 oder weniger Pfeilen aus.'},
+ {id:'l16',t:1,l:'100+ mit 2 Darts',d:'Ein Rest über 100 wird mit nur zwei Pfeilen gecheckt, zum Beispiel 110 über Triple 20 und Bull.'},
+ {id:'l17',t:1,l:'2 Deutsche in Runde 2',d:'Mindestens zwei der neun Deutschen überstehen die erste Runde. Das deutsche Duell Pietreczko gegen Klose bringt schon einen sicher weiter.'},
+ {id:'m1',t:2,l:'170 Big Fish',d:'Das höchstmögliche Finish: Triple 20, Triple 20, Bull.'},
+ {id:'m2',t:2,l:'7 perfekte Darts',d:'Neun-Darter-Alarm: zwei 180er und noch ein Triple 20 hinterher, auch wenn es danach nicht klappt.'},
+ {id:'m3',t:2,l:'Spielerin gewinnt Match',d:'Eine der Frauen im Feld gewinnt ein WM-Match.'},
+ {id:'m4',t:2,l:'Deutscher in Runde 3',d:'Ein deutscher Spieler kommt unter die letzten 32.'},
+ {id:'m5',t:2,l:'Come'+SH+'back nach 0:2',d:'Ein Spieler liegt nach Sätzen 0:2 hinten und gewinnt trotzdem.'},
+ {id:'m6',t:2,l:'Sudden-Death-Leg',d:'Im Entscheidungssatz steht es 5:5 in Legs, und ein einziges Leg entscheidet das Match.'},
+ {id:'m7',t:2,l:'105+ Average',d:'Ein Spieler beendet ein Match mit einem Schnitt von über 105.'},
+ {id:'m8',t:2,l:'Debütant im Achtel'+SH+'finale',d:'Ein WM-Neuling schafft es unter die letzten 16.'},
+ {id:'m9',t:2,l:'Littler muss zittern',d:'Luke Littler muss in einem Match bis in den Entscheidungssatz.'},
+ {id:'m10',t:2,l:'Top-8 früh raus',d:'Ein Spieler aus den Top 8 der Weltrangliste scheitert vor dem Achtelfinale.'},
+ {id:'m11',t:2,l:'Deutscher gewinnt 3:0',d:'Ein Deutscher gewinnt ein Match ohne Satzverlust.'},
+ {id:'m12',t:2,l:'Insekt im TV-Bild',d:'Eine Wespe oder Fliege schwirrt durchs Bild oder landet aufs Board. Ein Ally-Pally-Klassiker.'},
+ {id:'m13',t:2,l:'Robin Hood',d:'Ein Dart bleibt im Schaft oder Flight eines anderen Darts stecken.'},
+ {id:'m14',t:2,l:'10+ 180er im Match',d:'Ein Spieler wirft in einem einzigen Match zehn oder mehr 180er.'},
+ {id:'m15',t:2,l:'Deutsches Duell geht 3:2',d:'Ricardo Pietreczko gegen Daniel Klose (19.12.) wird erst im fünften Satz entschieden.'},
+ {id:'m16',t:2,l:'Van Veen im Viertel'+SH+'finale',d:'Vorjahresfinalist Gian van Veen erreicht die letzten acht.'},
+ {id:'m17',t:2,l:'Humphries im Halb'+SH+'finale',d:'Luke Humphries, Weltmeister von 2024, kommt unter die letzten vier.'},
+ {id:'m18',t:2,l:'Darts-Tausch im Match',d:'Ein Spieler wechselt mitten im Match seine Pfeile, Schäfte oder Flights.'},
+ {id:'s1',t:3,l:'Neun-Darter!',d:'Das perfekte Leg: 501 Punkte mit nur neun Pfeilen.'},
+ {id:'s2',t:3,l:'Deutscher im Viertel'+SH+'finale',d:'Ein Deutscher kommt unter die letzten acht.'},
+ {id:'s3',t:3,l:'Littler-Hattrick',d:'Luke Littler wird zum dritten Mal in Folge Weltmeister.'},
+ {id:'s4',t:3,l:'Littler früh raus',d:'Der große Favorit scheitert schon vor dem Halbfinale.'},
+ {id:'s5',t:3,l:'Finale geht 7:6',d:'Das Endspiel geht über die volle Distanz bis in den letzten Satz.'},
+ {id:'s6',t:3,l:'110+ Average',d:'Ein Spieler beendet ein Match mit über 110 Punkten Schnitt. Absolute Weltklasse.'},
+ {id:'s7',t:3,l:'Welt'+SH+'meister kein Engländer',d:'Der neue Champion kommt aus einem anderen Land als England.'},
+ {id:'s8',t:3,l:'Spielerin in Runde 3',d:'Eine Frau kommt unter die letzten 32.'},
+ {id:'s9',t:3,l:'Außen'+SH+'seiter im Halb'+SH+'finale',d:'Ein Spieler außerhalb der Top 32 der Weltrangliste erreicht das Halbfinale.'},
+ {id:'s10',t:3,l:'Finale wie 2026',d:'Neuauflage des Vorjahresfinals: Luke Littler gegen Gian van Veen. Damals gewann Littler 7:1.'},
+ {id:'s11',t:3,l:'Deutscher checkt 170',d:'Ein deutscher Spieler checkt das Big-Fish-Finish.'}
+];
+const BW=Object.fromEntries(PW.map(p=>[p.id,p]));
+BW.free={id:'free',t:0,l:'Game on!',d:'Das Freifeld in der Mitte gibt es geschenkt. Es zählt für jede Reihe, Spalte und Diagonale durch die Mitte.'};
+const KW='darts-wm-bingo-2027';
+const newW=name=>{
+  const seed=1000+Math.floor(Math.random()*9000),r=rng(seed);
+  const pick=(t,n)=>shuf(PW.filter(p=>p.t===t).map(p=>p.id),r).slice(0,n);
+  const ids=shuf([...pick(1,9),...pick(2,10),...pick(3,5)],r);
+  ids.splice(12,0,'free');
+  return{v:1,seed,cells:ids,marks:{},name:name||''};
+};
+const okW=d=>!!(d&&d.v===1&&Array.isArray(d.cells)&&d.cells.length===25&&d.cells.every(id=>BW[id])&&d.marks&&typeof d.marks==='object');
+
+/* ---------- Spieltag ---------- */
+const PD=[
+ {id:'l1',t:1,l:'180 im ersten Leg',d:'Schon im allerersten Leg des Tages fällt eine 180.'},
+ {id:'l2',t:1,l:'130+ Checkout',d:'Heute wird ein Rest von 130 Punkten oder mehr ausgecheckt.'},
+ {id:'l3',t:1,l:'Finish aufs Bull',d:'Ein Leg wird mit einem Treffer ins rote Bullseye beendet.'},
+ {id:'l4',t:1,l:'Pfeil fällt raus',d:'Bounce-out: Ein Dart prallt vom Board ab oder fällt heraus.'},
+ {id:'l5',t:1,l:'Kostüm im Publi'+SH+'kum',d:'Die Kamera zeigt Fans in Verkleidung, egal ob Weihnachtsmann, Elf oder Banane.'},
+ {id:'l6',t:1,l:'Fan-Schild im TV',d:'Ein selbstgebasteltes Schild aus dem Publikum schafft es ins Bild.'},
+ {id:'l7',t:1,l:'Chase the Sun',d:'Die Ally-Pally-Hymne läuft, und die Halle hüpft mit.'},
+ {id:'l8',t:1,l:'„Stand up“-Gesang',d:'Die Halle singt „Stand up if you love the darts“.'},
+ {id:'l9',t:1,l:'Leg in 12 Darts',d:'Ein Spieler checkt ein Leg mit 12 oder weniger Pfeilen aus.'},
+ {id:'l10',t:1,l:'Über'+SH+'worfen (Bust)',d:'Ein Spieler wirft mehr, als er noch braucht, und die Aufnahme zählt nicht.'},
+ {id:'l11',t:1,l:'Satz endet 3:0',d:'Ein Satz geht ohne Leg-Verlust an einen Spieler.'},
+ {id:'l12',t:1,l:'95+ Average',d:'Ein Spieler beendet ein Match mit einem Schnitt von über 95.'},
+ {id:'l13',t:1,l:'Die klas'+SH+'sische 26',d:'Der Klassiker unter den Fehlwürfen: 20, 5 und 1 in einer Aufnahme.'},
+ {id:'l14',t:1,l:'Match'+SH+'dart vergeben',d:'Ein Spieler lässt einen Matchdart liegen.'},
+ {id:'l15',t:1,l:'Doppel-Drama',d:'Ein Spieler setzt in einem Leg mindestens sechs Darts aufs Doppel daneben.'},
+ {id:'l16',t:1,l:'Match im Decider',d:'Ein Match geht heute bis in den Entscheidungssatz.',min:4},
+ {id:'m1',t:2,l:'150+ Checkout',d:'Heute wird ein Rest von 150 oder mehr ausgecheckt.'},
+ {id:'m2',t:2,l:'Leg in 11 Darts',d:'Ein Leg wird mit 11 oder weniger Pfeilen beendet.'},
+ {id:'m3',t:2,l:'Madhouse: Doppel 1',d:'Ein Leg wird auf der Doppel 1 gecheckt, im Darts-Slang das Madhouse.'},
+ {id:'m4',t:2,l:'100+ Average',d:'Ein Spieler beendet ein Match mit über 100 Punkten Schnitt.'},
+ {id:'m5',t:2,l:'180er-Doppelpack',d:'Ein Spieler wirft zwei 180er direkt hintereinander.'},
+ {id:'m6',t:2,l:'100+ mit 2 Darts',d:'Ein Rest über 100 wird mit nur zwei Pfeilen gecheckt.'},
+ {id:'m7',t:2,l:'Beide Spieler 95+',d:'In einem Match spielen beide einen Schnitt von über 95.'},
+ {id:'m8',t:2,l:'Promi im Publikum',d:'Die TV-Regie zeigt einen bekannten Gast auf den Rängen.'},
+ {id:'m9',t:2,l:'Satz nach 0:2 gedreht',d:'Ein Spieler liegt in einem Satz 0:2 in Legs hinten und holt ihn noch.'},
+ {id:'m10',t:2,l:'Average unter 80',d:'Ein Spieler erwischt einen rabenschwarzen Tag und bleibt unter 80 Schnitt.'},
+ {id:'m11',t:2,l:'Marathon-Leg: 30+ Darts',d:'Ein Leg dauert so lange, dass ein Spieler 30 oder mehr Pfeile braucht.'},
+ {id:'m12',t:2,l:'Zu-null-Sieg',d:'Ein Match endet ohne einen einzigen Satzverlust.',min:4},
+ {id:'m13',t:2,l:'Come'+SH+'back nach 0:2',d:'Ein Spieler liegt nach Sätzen 0:2 hinten und gewinnt das Match.',min:4},
+ {id:'m14',t:2,l:'Außen'+SH+'seiter gewinnt',d:'Der in der Weltrangliste schlechter platzierte Spieler gewinnt ein Match.',min:4},
+ {id:'m15',t:2,l:'Zwei Decider heute',d:'Mindestens zwei Matches des Tages gehen in den Entscheidungssatz.',min:6},
+ {id:'s1',t:3,l:'170 Big Fish',d:'Das höchstmögliche Finish: Triple 20, Triple 20, Bull.'},
+ {id:'s2',t:3,l:'Neun-Darter!',d:'Das perfekte Leg: 501 Punkte mit nur neun Pfeilen.'},
+ {id:'s3',t:3,l:'7 perfekte Darts',d:'Zwei 180er und noch ein Triple 20 hinterher. Neun-Darter-Alarm in der Halle.'},
+ {id:'s4',t:3,l:'Sudden-Death-Leg',d:'Im Entscheidungssatz steht es 5:5 in Legs, und ein einziges Leg entscheidet alles.'},
+ {id:'s5',t:3,l:'105+ Average',d:'Ein Spieler beendet ein Match mit über 105 Punkten Schnitt.'},
+ {id:'s6',t:3,l:'Robin Hood',d:'Ein Dart bleibt im Schaft oder Flight eines anderen Darts stecken.'},
+ {id:'s7',t:3,l:'Insekt im TV-Bild',d:'Eine Wespe oder Fliege schwirrt durchs Bild oder landet aufs Board.'},
+ {id:'s8',t:3,l:'Darts-Tausch im Match',d:'Ein Spieler wechselt mitten im Match Pfeile, Schäfte oder Flights.'},
+ {id:'s9',t:3,l:'160+ Checkout',d:'Ein Rest von 160 oder mehr wird ausgecheckt.'},
+ {id:'s10',t:3,l:'Shanghai-Finish',d:'Die 120 wird klassisch über Single 20, Triple 20 und Doppel 20 gecheckt.'},
+ {id:'s11',t:3,l:'Drei Darts im Bull',d:'Ein Spieler bringt in einer Aufnahme alle drei Pfeile im Bull unter, grün oder rot.'}
+];
+const BD=Object.fromEntries(PD.map(p=>[p.id,p]));
+BD.free={id:'free',t:0,l:'Game on!',d:'Das Freifeld in der Mitte gibt es geschenkt.'};
+const DAYS=[
+ ['2026-12-11','Runde 1','R1',4],['2026-12-12','Runde 1','R1',8],['2026-12-13','Runde 1','R1',8],['2026-12-14','Runde 1','R1',4],
+ ['2026-12-15','Runde 1','R1',8],['2026-12-16','Runde 1','R1',8],['2026-12-17','Runde 1','R1',8],['2026-12-18','Runde 1','R1',8],
+ ['2026-12-19','Runde 1','R1',8],['2026-12-20','Runde 2','R2',8],['2026-12-21','Runde 2','R2',8],['2026-12-22','Runde 2','R2',8],
+ ['2026-12-23','Runde 2','R2',8],['2026-12-27','Runde 3','R3',6],['2026-12-28','Runde 3','R3',6],['2026-12-29','Runde 3 und Achtelfinale','R3/AF',6],
+ ['2026-12-30','Achtelfinale','AF',6],['2027-01-01','Viertelfinale','VF',4],['2027-01-02','Halbfinale','HF',2],['2027-01-03','Finale','Finale',1]
+].map(([k,r,s,m],i)=>({k,r,s,m,i}));
+const KD='darts-wm-spieltag-bingo-2027';
+const okD=d=>!!(d&&d.v===1&&typeof d.salt==='number'&&d.days&&typeof d.days==='object');
+const makeCells=(day,mix)=>{
+  const r=rng(hash(D.salt+'|'+day.k+'|'+mix));
+  const dist=day.m>=6?[8,11,5]:day.m>=4?[9,10,5]:[11,10,3];
+  const pick=(t,n)=>shuf(PD.filter(p=>p.t===t&&(p.min||0)<=day.m).map(p=>p.id),r).slice(0,n);
+  const ids=shuf([...pick(1,dist[0]),...pick(2,dist[1]),...pick(3,dist[2])],r);
+  ids.splice(12,0,'free');
+  return ids;
+};
+const okRec=x=>!!(x&&Array.isArray(x.cells)&&x.cells.length===25&&x.cells.every(id=>BD[id])&&x.marks&&typeof x.marks==='object');
+const rec=i=>{const day=DAYS[i];let r=D.days[day.k];if(!okRec(r)){r={mix:0,cells:makeCells(day,0),marks:{}};D.days[day.k]=r;sv(KD,D)}return r};
+const dOf=k=>{const[y,m,d]=k.split('-').map(Number);return new Date(y,m-1,d)};
+const wd=k=>dOf(k).toLocaleDateString('de-DE',{weekday:'short'});
+const dm=k=>dOf(k).toLocaleDateString('de-DE',{day:'numeric',month:'numeric'});
+const lng=k=>dOf(k).toLocaleDateString('de-DE',{weekday:'long',day:'numeric',month:'long'});
+const todayKey=()=>{const n=new Date();n.setHours(n.getHours()-4);return n.getFullYear()+'-'+String(n.getMonth()+1).padStart(2,'0')+'-'+String(n.getDate()).padStart(2,'0')};
+let sel=0,cur=0,dstate='play';
+const locate=()=>{const tk=todayKey(),i=DAYS.findIndex(d=>d.k>=tk);if(i<0){cur=DAYS.length-1;dstate='over'}else{cur=i;dstate=DAYS[i].k===tk?'play':(i===0?'before':'rest')}};
+
+/* ---------- Match ---------- */
+const PM=[
+ {id:'l1',t:1,l:'{X} wirft die erste 180',d:'{X} ist der Erste, der in diesem Match eine 180 wirft.'},
+ {id:'l2',t:1,l:'{X} holt Satz 1',d:'{X} gewinnt den ersten Satz des Matches.'},
+ {id:'l3',t:1,l:'100+ Checkout',d:'Ein Rest von 100 oder mehr wird ausgecheckt.'},
+ {id:'l4',t:1,l:'Überworfen (Bust)',d:'Ein Spieler wirft mehr, als er noch braucht, und die Aufnahme zählt nicht.'},
+ {id:'l5',t:1,l:'Die klas'+SH+'sische 26',d:'20, 5 und 1 in einer Aufnahme. Der Klassiker unter den Fehlwürfen.'},
+ {id:'l6',t:1,l:'Satz endet 3:0',d:'Ein Satz geht ohne Leg-Verlust an einen Spieler.'},
+ {id:'l7',t:1,l:'Satz geht 3:2',d:'Ein Satz geht über die volle Distanz von fünf Legs.'},
+ {id:'l8',t:1,l:'Matchdart vergeben',d:'Einer der beiden lässt einen Matchdart liegen.'},
+ {id:'l9',t:1,l:'Leg in 13 Darts',d:'Ein Leg wird mit 13 oder weniger Pfeilen gecheckt.'},
+ {id:'l10',t:1,l:'5+ 180er im Match',d:'Beide zusammen werfen mindestens fünf 180er.'},
+ {id:'l11',t:1,l:'Kostüm im Bild',d:'Während des Matches zeigt die Kamera einen verkleideten Fan.'},
+ {id:'l12',t:1,l:'Fan-Schild im TV',d:'Ein Schild aus dem Publikum ist während des Matches im Bild.'},
+ {id:'l13',t:1,l:'Break im 1. Satz',d:'Im ersten Satz gewinnt ein Spieler ein Leg, in dem der Gegner Anwurf hatte.'},
+ {id:'l14',t:1,l:'{X} checkt Doppel 20',d:'{X} beendet ein Leg auf der Doppel 20, im Slang Tops.'},
+ {id:'m1',t:2,l:'180 im ersten Leg',d:'Schon im ersten Leg des Matches fällt eine 180.'},
+ {id:'m2',t:2,l:'Pfeil fällt raus',d:'Bounce-out: Ein Dart prallt ab oder fällt aus dem Board.'},
+ {id:'m3',t:2,l:'Finish aufs Bull',d:'Ein Leg wird mit einem Treffer ins rote Bullseye beendet.'},
+ {id:'m4',t:2,l:'120+ Checkout',d:'Ein Rest von 120 oder mehr wird ausgecheckt.'},
+ {id:'m5',t:2,l:'Leg in 12 Darts',d:'Ein Leg wird mit 12 oder weniger Pfeilen gecheckt.'},
+ {id:'m6',t:2,l:'Match im Decider',d:'Das Match geht bis in den Entscheidungssatz.'},
+ {id:'m7',t:2,l:'Zu-null-Sieg',d:'Das Match endet ohne einen einzigen Satzverlust.'},
+ {id:'m8',t:2,l:'{X} spielt 100+ Average',d:'{X} beendet das Match mit über 100 Punkten Schnitt.'},
+ {id:'m9',t:2,l:'180er-Doppelpack',d:'Ein Spieler wirft zwei 180er direkt hintereinander.'},
+ {id:'m10',t:2,l:'100+ mit 2 Darts',d:'Ein Rest über 100 wird mit nur zwei Pfeilen gecheckt.'},
+ {id:'m11',t:2,l:'Madhouse: Doppel 1',d:'Ein Leg wird auf der Doppel 1 beendet.'},
+ {id:'m12',t:2,l:'Doppel-Drama',d:'Ein Spieler setzt in einem Leg mindestens sechs Darts aufs Doppel daneben.'},
+ {id:'m13',t:2,l:'Satz nach 0:2 gedreht',d:'Ein Spieler liegt in einem Satz 0:2 in Legs hinten und gewinnt ihn noch.'},
+ {id:'m14',t:2,l:'{X} dreht das Match',d:'{X} verliert einen Satz, gewinnt aber am Ende das Match.'},
+ {id:'m15',t:2,l:'Beide 95+ Average',d:'Beide Spieler beenden das Match mit über 95 Schnitt.'},
+ {id:'m16',t:2,l:'Fan-Gesang',d:'Während des Matches singt die Halle, etwa „Chase the Sun“ oder „Stand up if you love the darts“.'},
+ {id:'s1',t:3,l:'150+ Checkout',d:'Ein Rest von 150 oder mehr wird ausgecheckt.'},
+ {id:'s2',t:3,l:'170 Big Fish',d:'Das höchstmögliche Finish: Triple 20, Triple 20, Bull.'},
+ {id:'s3',t:3,l:'Neun-Darter!',d:'Das perfekte Leg: 501 Punkte mit nur neun Pfeilen.'},
+ {id:'s4',t:3,l:'7 perfekte Darts',d:'Zwei 180er und noch ein Triple 20 hinterher.'},
+ {id:'s5',t:3,l:'Sudden-Death-Leg',d:'Im Entscheidungssatz steht es 5:5 in Legs, und ein einziges Leg entscheidet alles.'},
+ {id:'s6',t:3,l:'{X} spielt 105+ Average',d:'{X} beendet das Match mit über 105 Punkten Schnitt.'},
+ {id:'s7',t:3,l:'Robin Hood',d:'Ein Dart bleibt im Schaft oder Flight eines anderen Darts stecken.'},
+ {id:'s8',t:3,l:'Insekt im TV-Bild',d:'Eine Wespe oder Fliege schwirrt durchs Bild oder landet aufs Board.'},
+ {id:'s9',t:3,l:'Darts-Tausch',d:'Ein Spieler wechselt mitten im Match Pfeile, Schäfte oder Flights.'},
+ {id:'s10',t:3,l:'Leg in 10 Darts',d:'Ein Leg wird mit 10 oder weniger Pfeilen gecheckt.'},
+ {id:'s11',t:3,l:'Shanghai-Finish',d:'Die 120 wird über Single 20, Triple 20 und Doppel 20 gecheckt.'},
+ {id:'s12',t:3,l:'Drei Darts im Bull',d:'Ein Spieler bringt in einer Aufnahme alle drei Pfeile im Bull unter, grün oder rot.'}
+];
+const BM=Object.fromEntries(PM.map(p=>[p.id,p]));
+const KM='darts-wm-match-bingo-2027';
+const clean=s=>String(s||'').replace(/\s+/g,' ').trim().slice(0,30);
+const SUR={'Kam Weng Cheng':'Cheng','Lok Yin Lee':'Lee','Man Lok Leung':'Leung','Ross Smith':'Ross Smith','Michael Smith':'Michael Smith','Raymond Smith':'Raymond Smith'};
+const sur=s=>{s=clean(s);if(SUR[s])return SUR[s];const p=s.split(' ');return p.length>1?p.slice(1).join(' '):s};
+const short=s=>{s=clean(s);if(/^Spieler [12]$/.test(s))return s;const x=sur(s);return x.length<=14?x:x.split(' ').pop()};
+
+/* Spielplan: 1. und 2. Runde (Stand 11.12.2026). N = Nachmittag ab 13:30, A = Abend ab 20:00 */
+const R1=[
+ ['2026-12-11','A','Joe Cullen','Tommy Morris'],['2026-12-11','A','Max Hopp','Greg Ritchie'],['2026-12-11','A','Luke Littler','Christian Kist'],['2026-12-11','A','Jeffrey de Graaf','David Fidler'],
+ ['2026-12-12','N','Scott Williams','Jeffrey de Zwaan'],['2026-12-12','N','Cameron Menzies','Jack Drayton'],['2026-12-12','N','Callan Rydz','Kaya Baysal'],['2026-12-12','N','Wessel Nijman','Jamai van den Herik'],
+ ['2026-12-12','A','Maik Kuivenhoven','Adam Sevada'],['2026-12-12','A','Niels Zonneveld','Gary Mawson'],['2026-12-12','A','James Wade','Beau Greaves'],['2026-12-12','A','Gabriel Clemens','Mal Cuming'],
+ ['2026-12-13','N','Ian White','Kam Weng Cheng'],['2026-12-13','N','Connor Scutt','Carl Wilson'],['2026-12-13','N','Andrew Gilding','Lok Yin Lee'],['2026-12-13','N','Chris Dobey','Cor Dekker'],
+ ['2026-12-13','A','Madars Razma','Paolo Nebrida'],['2026-12-13','A','Lukas Wenig','Vicky Pruim'],['2026-12-13','A','Gian van Veen','Fred Krueger'],['2026-12-13','A','Gary Anderson','Jurjen van der Velde'],
+ ['2026-12-14','A','Kim Huybrechts','Haruki Muramatsu'],['2026-12-14','A','Rob Cross','Derek Coulson'],['2026-12-14','A','Ross Smith','Rusty-Jake Rodriguez'],['2026-12-14','A','Michael Smith','Brody Klinge'],
+ ['2026-12-15','N','Justin Hood','Daniel Larsson'],['2026-12-15','N','Daryl Gurney','Andras Borbely'],['2026-12-15','N','Alan Soutar','Alexander Merkx'],['2026-12-15','N','Ryan Searle','Tom Sykes'],
+ ['2026-12-15','A','Cristo Reyes','Archie Self'],['2026-12-15','A','James Hurrell','Charlie Manby'],['2026-12-15','A','Jonny Clayton','Joe Hunt'],['2026-12-15','A','Damon Heta','Anton Östlund'],
+ ['2026-12-16','N','Sebastian Bialecki','Christian Perez'],['2026-12-16','N','Rob Owen','David Cameron'],['2026-12-16','N','Kevin Doets','Dawid Herberg'],['2026-12-16','N','Josh Rock','Adam Gawlas'],
+ ['2026-12-16','A','Karel Sedlacek','David Munyua'],['2026-12-16','A','Raymond van Barneveld','Gemma Hayter'],['2026-12-16','A','Luke Humphries','Owen Bates'],['2026-12-16','A','Niko Springer','Tom Bissell'],
+ ['2026-12-17','N','Mensur Suljovic','Stef Kosters'],['2026-12-17','N','Ritchie Edhouse','Darius Labanauskas'],['2026-12-17','N','Dirk van Duijvenbode','Rudie van Staden'],['2026-12-17','N','Stephen Bunting','Motomu Sakai'],
+ ['2026-12-17','A','Bradley Brooks','Paul Krohne'],['2026-12-17','A','Jermaine Wattimena','Jesus Salate'],['2026-12-17','A','Gerwyn Price','Raymond Smith'],['2026-12-17','A','Ricky Evans','Darryl Pilgrim'],
+ ['2026-12-18','N','Brendan Dolan','Ryuta Arihara'],['2026-12-18','N','Ryan Joyce','Leon Weber'],['2026-12-18','N','Peter Wright','Henry Coates'],['2026-12-18','N','Martin Schindler','Mario Vandenbogaerde'],
+ ['2026-12-18','A','Mickey Mansell','Cam Crabtree'],['2026-12-18','A','Keane Barry','Fallon Sherrock'],['2026-12-18','A','Michael van Gerwen','Jose Marques'],['2026-12-18','A','William O\'Connor','Lihao Wen'],
+ ['2026-12-19','N','Richard Veenstra','Man Lok Leung'],['2026-12-19','N','Dave Chisnall','Lisa Ashton'],['2026-12-19','N','Krzysztof Ratajski','Jim Long'],['2026-12-19','N','Danny Noppert','Brayden Hall'],
+ ['2026-12-19','A','Mike De Decker','Nitin Kumar'],['2026-12-19','A','Ricardo Pietreczko','Daniel Klose'],['2026-12-19','A','Nathan Aspinall','Jimmy van Schie'],['2026-12-19','A','Luke Woodhouse','Ben Robb']
+];
+/* 2. Runde: Sieger aus R1-Match Nr. x gegen Sieger aus Nr. y */
+const R2=[
+ ['2026-12-20','N',3,9],['2026-12-20','N',1,5],['2026-12-20','N',16,13],['2026-12-20','N',35,14],
+ ['2026-12-20','A',11,12],['2026-12-20','A',6,4],['2026-12-20','A',63,7],['2026-12-20','A',22,62],
+ ['2026-12-21','N',39,45],['2026-12-21','N',56,42],['2026-12-21','N',36,30],['2026-12-21','N',46,48],
+ ['2026-12-21','A',31,29],['2026-12-21','A',15,21],['2026-12-21','A',52,37],['2026-12-21','A',59,33],
+ ['2026-12-22','N',19,51],['2026-12-22','N',26,41],['2026-12-22','N',60,25],['2026-12-22','N',20,24],
+ ['2026-12-22','A',23,34],['2026-12-22','A',10,17],['2026-12-22','A',44,18],['2026-12-22','A',43,38],
+ ['2026-12-23','N',47,27],['2026-12-23','N',40,49],['2026-12-23','N',28,53],['2026-12-23','N',64,57],
+ ['2026-12-23','A',55,54],['2026-12-23','A',50,61],['2026-12-23','A',8,2],['2026-12-23','A',32,58]
+];
+const SES={N:[13,30,'Nachmittag ab 13:30'],A:[20,0,'Abend ab 20:00']};
+const SLOT=55*6e4;
+const SCHED=[];
+{
+  const cnt={};
+  const add=(rd,day,s,o)=>{const q=day+s,k=cnt[q]||0;cnt[q]=k+1;const[y,m,d]=day.split('-').map(Number);SCHED.push(Object.assign(o,{rd,day,s,k,t:new Date(y,m-1,d,SES[s][0],SES[s][1]).getTime()+k*SLOT}))};
+  R1.forEach((r,i)=>add(1,r[0],r[1],{id:'r1-'+(i+1),a:r[2],b:r[3]}));
+  R2.forEach((r,i)=>add(2,r[0],r[1],{id:'r2-'+(i+1),pa:r[2],pb:r[3]}));
+}
+const byMid=Object.fromEntries(SCHED.map(m=>[m.id,m]));
+/* Spielerdaten: Setzliste und Quali-Wege laut PDC-Feld (30.11.2026), Länder/Spitznamen/Titel ohne Gewähr */
+const RANK=['Luke Littler','Gian van Veen','Gerwyn Price','Luke Humphries','Jonny Clayton','Michael van Gerwen','Ross Smith','James Wade','Nathan Aspinall','Stephen Bunting','Wessel Nijman','Martin Schindler','Josh Rock','Ryan Searle','Danny Noppert','Chris Dobey','Kevin Doets','Gary Anderson','Luke Woodhouse','Jermaine Wattimena','Krzysztof Ratajski','Damon Heta','Dirk van Duijvenbode','Rob Cross','Cameron Menzies','Niels Zonneveld','Ryan Joyce','Andrew Gilding','William O\'Connor','Niko Springer','Daryl Gurney','Joe Cullen','Dave Chisnall','Ricardo Pietreczko','Mike De Decker','Peter Wright','Michael Smith','Karel Sedlacek','Justin Hood','Jeffrey de Graaf'];
+const ROUTES={
+ pt:['Cristo Reyes','Sebastian Bialecki','Kim Huybrechts','Beau Greaves','Maik Kuivenhoven','Charlie Manby','Richard Veenstra','Tom Bissell','Mickey Mansell','Brendan Dolan','Tom Sykes','Mensur Suljovic','Tommy Morris','Rob Owen','Gabriel Clemens','Max Hopp','Keane Barry','Bradley Brooks','Callan Rydz','James Hurrell','Connor Scutt','Joe Hunt','Madars Razma','Alan Soutar','Darius Labanauskas','Scott Williams','Ritchie Edhouse','Christian Kist','Mario Vandenbogaerde','Darryl Pilgrim','Jimmy van Schie','Ian White','Raymond van Barneveld','Lukas Wenig','Jim Long','Adam Gawlas','Alexander Merkx','Owen Bates','Jurjen van der Velde','Henry Coates'],
+ dev:['Cam Crabtree','Jamai van den Herik','Jack Drayton','Leon Weber','Derek Coulson','Daniel Klose','Archie Self'],
+ wom:['Lisa Ashton','Fallon Sherrock','Gemma Hayter','Vicky Pruim'],
+ asia:['Motomu Sakai','Lihao Wen','Nitin Kumar','Paolo Nebrida','Kam Weng Cheng','Ryuta Arihara','Christian Perez','Haruki Muramatsu','Lok Yin Lee','Man Lok Leung'],
+ eur:['Stef Kosters','Jose Marques','Kaya Baysal','David Fidler','Dawid Herberg','Paul Krohne','Andras Borbely'],
+ uki:['Carl Wilson'],
+ na:['Adam Sevada','Gary Mawson','David Cameron','Fred Krueger','Brayden Hall'],
+ sa:['Jesus Salate'],
+ nb:['Anton Östlund','Daniel Larsson','Cor Dekker'],
+ oce:['Raymond Smith','Brody Klinge','Ben Robb','Mal Cuming'],
+ afr:['David Munyua','Rudie van Staden'],
+ tcq:['Ricky Evans','Rusty-Jake Rodriguez','Jeffrey de Zwaan','Greg Ritchie']
+};
+const RTXT={rank:'PDC-Weltrangliste',pt:'Pro-Tour-Rangliste',dev:'Development und Challenge Tour',wom:'Women’s Series',asia:'Qualifikation Asien',eur:'Qualifikation Europa',uki:'Qualifikation UK und Irland',na:'Qualifikation Nordamerika',sa:'Qualifikation Südamerika',nb:'Qualifikation Nordeuropa und Baltikum',oce:'Qualifikation Ozeanien',afr:'Qualifikation Afrika',tcq:'Tour-Card-Qualifikation'};
+const ROUTE_OF={};for(const n of RANK)ROUTE_OF[n]='rank';for(const[k,a]of Object.entries(ROUTES))for(const n of a)ROUTE_OF[n]=k;
+const CN={ENG:'England',SCO:'Schottland',WAL:'Wales',NIR:'Nordirland',IRL:'Irland',NED:'Niederlande',GER:'Deutschland',BEL:'Belgien',AUT:'Österreich',POL:'Polen',CZE:'Tschechien',ESP:'Spanien',POR:'Portugal',LAT:'Lettland',LTU:'Litauen',SWE:'Schweden',AUS:'Australien',NZL:'Neuseeland',CAN:'Kanada',USA:'USA',JPN:'Japan',CHN:'China',HKG:'Hongkong',PHI:'Philippinen',IND:'Indien',KEN:'Kenia'};
+const FLAG={
+ ENG:'linear-gradient(90deg,#fff 0 40%,#ce1124 40% 60%,#fff 60%)',NIR:'linear-gradient(90deg,#fff 0 40%,#c8102e 40% 60%,#fff 60%)',
+ SCO:'linear-gradient(135deg,#005eb8 0 42%,#fff 42% 58%,#005eb8 58%)',WAL:'linear-gradient(180deg,#fff 0 46%,#c8102e 46% 56%,#00a651 56%)',
+ IRL:'linear-gradient(90deg,#169b62 0 34%,#fff 34% 67%,#ff883e 67%)',NED:'linear-gradient(180deg,#ae1c28 0 34%,#fff 34% 67%,#21468b 67%)',
+ GER:'linear-gradient(180deg,#000 0 34%,#dd0000 34% 67%,#ffce00 67%)',BEL:'linear-gradient(90deg,#000 0 34%,#fdda24 34% 67%,#ef3340 67%)',
+ AUT:'linear-gradient(180deg,#ed2939 0 34%,#fff 34% 67%,#ed2939 67%)',POL:'linear-gradient(180deg,#fff 0 50%,#dc143c 50%)',
+ CZE:'linear-gradient(90deg,#11457e 0 34%,#fff 34% 67%,#d7141a 67%)',ESP:'linear-gradient(180deg,#aa151b 0 25%,#f1bf00 25% 75%,#aa151b 75%)',
+ POR:'linear-gradient(90deg,#006600 0 40%,#ff0000 40%)',LAT:'linear-gradient(180deg,#9e3039 0 40%,#fff 40% 60%,#9e3039 60%)',
+ LTU:'linear-gradient(180deg,#fdb913 0 34%,#006a44 34% 67%,#c1272d 67%)',SWE:'linear-gradient(90deg,#006aa7 0 36%,#fecc00 36% 52%,#006aa7 52%)',
+ AUS:'linear-gradient(135deg,#00008b 0 60%,#fff 60% 70%,#e4002b 70%)',NZL:'linear-gradient(135deg,#00247d 0 60%,#fff 60% 70%,#cc142b 70%)',
+ CAN:'linear-gradient(90deg,#d52b1e 0 25%,#fff 25% 75%,#d52b1e 75%)',USA:'linear-gradient(180deg,#3c3b6e 0 40%,#b22234 40% 55%,#fff 55% 70%,#b22234 70%)',
+ JPN:'radial-gradient(circle,#bc002d 0 34%,#fff 35%)',CHN:'linear-gradient(135deg,#ffde00 0 22%,#de2910 22%)',HKG:'radial-gradient(circle,#fff 0 30%,#de2910 31%)',
+ PHI:'linear-gradient(180deg,#0038a8 0 50%,#ce1126 50%)',IND:'linear-gradient(180deg,#ff9933 0 34%,#fff 34% 67%,#138808 67%)',
+ KEN:'linear-gradient(180deg,#000 0 30%,#fff 30% 35%,#bb0000 35% 65%,#fff 65% 70%,#006600 70%)'
+};
+const CC={};
+const setCC=(c,s)=>{for(const n of s.split('|'))CC[n]=c};
+setCC('ENG','Luke Littler|Luke Humphries|Ross Smith|James Wade|Nathan Aspinall|Stephen Bunting|Ryan Searle|Chris Dobey|Luke Woodhouse|Rob Cross|Ryan Joyce|Andrew Gilding|Joe Cullen|Dave Chisnall|Michael Smith|Justin Hood|Beau Greaves|Charlie Manby|Tom Bissell|Bradley Brooks|Callan Rydz|James Hurrell|Connor Scutt|Joe Hunt|Scott Williams|Ritchie Edhouse|Ian White|Owen Bates|Ricky Evans|Lisa Ashton|Fallon Sherrock|Gemma Hayter|Darryl Pilgrim');
+setCC('SCO','Gary Anderson|Peter Wright|Cameron Menzies|Alan Soutar');
+setCC('WAL','Gerwyn Price|Jonny Clayton|Rob Owen');
+setCC('NIR','Josh Rock|Daryl Gurney|Brendan Dolan|Mickey Mansell');
+setCC('IRL','William O\'Connor|Keane Barry');
+setCC('NED','Gian van Veen|Michael van Gerwen|Wessel Nijman|Danny Noppert|Kevin Doets|Jermaine Wattimena|Dirk van Duijvenbode|Niels Zonneveld|Maik Kuivenhoven|Richard Veenstra|Christian Kist|Jimmy van Schie|Raymond van Barneveld|Alexander Merkx|Jurjen van der Velde|Jamai van den Herik|Jeffrey de Zwaan');
+setCC('GER','Martin Schindler|Niko Springer|Ricardo Pietreczko|Gabriel Clemens|Max Hopp|Lukas Wenig|Leon Weber|Daniel Klose|Paul Krohne');
+setCC('BEL','Mike De Decker|Kim Huybrechts|Mario Vandenbogaerde');
+setCC('AUT','Mensur Suljovic|Rusty-Jake Rodriguez');
+setCC('POL','Krzysztof Ratajski|Sebastian Bialecki');
+setCC('CZE','Karel Sedlacek|Adam Gawlas');
+setCC('ESP','Cristo Reyes');setCC('POR','Jose Marques');setCC('LAT','Madars Razma');setCC('LTU','Darius Labanauskas');setCC('SWE','Jeffrey de Graaf');
+setCC('AUS','Damon Heta|Raymond Smith');setCC('NZL','Ben Robb');setCC('CAN','Jim Long|David Cameron');setCC('USA','Adam Sevada');
+setCC('JPN','Motomu Sakai|Ryuta Arihara|Haruki Muramatsu');setCC('CHN','Lihao Wen');setCC('HKG','Lok Yin Lee|Man Lok Leung');setCC('PHI','Paolo Nebrida|Christian Perez');setCC('IND','Nitin Kumar');setCC('KEN','David Munyua');
+const NICK={'Luke Littler':'The Nuke','Luke Humphries':'Cool Hand Luke','Michael van Gerwen':'Mighty Mike','Gerwyn Price':'The Iceman','Peter Wright':'Snakebite','Gary Anderson':'The Flying Scotsman','Jonny Clayton':'The Ferret','Rob Cross':'Voltage','James Wade':'The Machine','Nathan Aspinall':'The Asp','Stephen Bunting':'The Bullet','Dave Chisnall':'Chizzy','Chris Dobey':'Hollywood','Damon Heta':'The Heat','Danny Noppert':'The Freeze','Ryan Searle':'Heavy Metal','Josh Rock':'Rocky','Michael Smith':'Bully Boy','Ross Smith':'Smudger','Joe Cullen':'The Rockstar','Daryl Gurney':'Superchin','Kim Huybrechts':'The Hurricane','Raymond van Barneveld':'Barney','Mensur Suljovic':'The Gentle','Jermaine Wattimena':'The Machine Gun','Krzysztof Ratajski':'The Polish Eagle','Brendan Dolan':'The History Maker','Martin Schindler':'The Wall','Gabriel Clemens':'The German Giant','Max Hopp':'The Maximiser','Ricardo Pietreczko':'Pikachu','Mike De Decker':'The Real Deal','Fallon Sherrock':'Queen of the Palace','Lisa Ashton':'The Lancashire Rose','Dirk van Duijvenbode':'The Titan','Andrew Gilding':'Goldfinger','Ryan Joyce':'Relentless','Ian White':'Diamond','Ricky Evans':'Rapid','Jeffrey de Zwaan':'Black Cobra','Callan Rydz':'Riot','Scott Williams':'Scotty 2 Hotty','Gian van Veen':'The Giant','William O\'Connor':'The Magpie'};
+const TITLE={'Luke Littler':'Weltmeister 2025 und 2026','Luke Humphries':'Weltmeister 2024','Michael van Gerwen':'Weltmeister 2014, 2017 und 2019','Gerwyn Price':'Weltmeister 2021','Peter Wright':'Weltmeister 2020 und 2022','Gary Anderson':'Weltmeister 2015 und 2016','Rob Cross':'Weltmeister 2018','Michael Smith':'Weltmeister 2023','Raymond van Barneveld':'Weltmeister 2007 (PDC) und viermal BDO-Weltmeister','Gian van Veen':'WM-Finalist 2026','Lisa Ashton':'Viermal BDO-Weltmeisterin','Fallon Sherrock':'2020 die erste Frau mit einem Sieg bei der PDC-WM','Beau Greaves':'Dominiert die Women’s Series','Josh Rock':'World-Cup-Sieger 2025 mit Nordirland','Daryl Gurney':'World-Cup-Sieger 2025 mit Nordirland','Gabriel Clemens':'WM-Halbfinalist 2023','Nitin Kumar':'Erster Inder mit einem Sieg bei der PDC-WM'};
+const flagOf=n=>FLAG[CC[n]]||'linear-gradient(135deg,#5a5a5a,#2e2e2e)';
+const rankTxt=n=>{const i=RANK.indexOf(n);return i<0?'Nicht gesetzt':i<32?`Platz ${i+1}, gesetzt`:'Top 40, nicht gesetzt'};
+
+const newMatch=(a,b)=>{
+  const pick=(t,n)=>shuf(PM.filter(p=>p.t===t).map(p=>p.id)).slice(0,n);
+  const ids=shuf([...pick(1,8),...pick(2,6),...pick(3,2)]);
+  return{a:clean(a)||'Spieler 1',b:clean(b)||'Spieler 2',cells:ids.map(id=>({id,x:BM[id].l.includes('{X}')?(Math.random()<.5?'a':'b'):null})),marks:{},t:Date.now()};
+};
+const okM=m=>!!(m&&typeof m.a==='string'&&typeof m.b==='string'&&Array.isArray(m.cells)&&m.cells.length===16&&m.cells.every(c=>c&&BM[c.id])&&m.marks&&typeof m.marks==='object');
+const okX=d=>!!(d&&d.v===1&&okM(d.cur)&&Array.isArray(d.past));
+const who=(m,c)=>c.x?short(c.x==='a'?m.a:m.b):'';
+const mtxt=(m,c,k)=>BM[c.id][k].split('{X}').join(who(m,c));
+const mhtml=(m,c)=>BM[c.id].l.split('{X}').map(esc).join(`<em>${esc(who(m,c))}</em>`);
+const r1p=(n,v)=>R1[n-1][v==='a'?2:3];
+const side=n=>{const w=X.win['r1-'+n];return w==='a'||w==='b'?{name:r1p(n,w),ok:true}:{name:sur(r1p(n,'a'))+' / '+sur(r1p(n,'b')),ok:false}};
+const pair=m=>m.rd===1?[{name:m.a,ok:true},{name:m.b,ok:true}]:[side(m.pa),side(m.pb)];
+const hm=t=>new Date(t).toLocaleTimeString('de-DE',{hour:'2-digit',minute:'2-digit'});
+const dayWord=t=>{const d=new Date(t),n=new Date(),a=new Date(n.getFullYear(),n.getMonth(),n.getDate()),b=new Date(d.getFullYear(),d.getMonth(),d.getDate()),x=Math.round((b-a)/864e5);return x===0?'Heute':x===1?'Morgen':d.toLocaleDateString('de-DE',{weekday:'short',day:'numeric',month:'numeric'})};
+const playedMap=()=>{const o={};for(const x of X.past)if(x.mid&&!o[x.mid])o[x.mid]=x;if(X.cur.mid)o[X.cur.mid]={cur:true};return o};
+const mRow=(m,pm,mode)=>{
+  const now=Date.now(),[A,B]=pair(m),live=m.t<=now&&now<m.t+SLOT,past=now>=m.t+SLOT,p=pm[m.id];
+  const time=mode==='next'?(live?'läuft wohl gerade':`${dayWord(m.t)}<br>${m.k?'ca. ':''}${hm(m.t)}`):`${m.k?'ca. ':''}${hm(m.t)}`;
+  let go='Bingo',cls='nm';
+  if(p&&p.cur){go='Deine Karte';cls+=' cur'}
+  else if(p){go=p.bingos?`gespielt · ${p.bingos} ${p.bingos===1?'Bingo':'Bingos'}`:'gespielt';cls+=' done'}
+  if(live)cls+=' live';else if(past&&mode!=='next'&&!(p&&p.cur))cls+=' past';
+  const nw=[A,B].filter(x=>x.ok&&canon(x.name)&&!X.alb[canon(x.name)]).length;
+  const lbl=`${A.name} gegen ${B.name}, ${mode==='next'&&live?'läuft wohl gerade':dayWord(m.t)+' '+hm(m.t)}`;
+  return `<button type="button" class="${cls}" data-m="${esc(m.id)}" aria-label="${esc(lbl)}"><span class="t">${time}</span><span class="p">${esc(A.name)} <small>vs.</small> ${esc(B.name)}${nw?`<span class="ab">+${nw} fürs Album</span>`:''}</span><span class="go${p&&!p.cur&&p.bingos?' g':''}">${esc(go)}</span></button>`;
+};
+const renderNext=()=>{
+  const now=Date.now(),pm=playedMap();
+  const live=SCHED.filter(m=>m.t<=now&&now<m.t+SLOT).slice(-1);
+  const up=SCHED.filter(m=>m.t>now).slice(0,3-live.length);
+  const list=[...live,...up];
+  $('next').innerHTML=list.length?`<h3>Als Nächstes</h3>${list.map(m=>mRow(m,pm,'next')).join('')}<p class="hint">Fest ist nur der Start jeder Session, alles danach ist geschätzt.</p>`:`<h3>Als Nächstes</h3><p class="hint">Die Paarungen ab Runde 3 stehen erst nach Weihnachten fest. Trag dein Match unten unter „Eigenes Match“ ein.</p>`;
+};
+const renderPlan=()=>{
+  const el=$('plan'),pm=playedMap(),first=!el.firstChild;
+  const open=new Set([...el.querySelectorAll('details[open]')].map(d=>d.dataset.k));
+  if(first)open.add(DAYS[cur].k);
+  el.innerHTML=DAYS.map(d=>{
+    const ms=SCHED.filter(m=>m.day===d.k);
+    const head=`<summary>${esc(wd(d.k)+' '+dm(d.k))} · ${esc(d.r)}<span>${d.m} ${d.m===1?'Match':'Matches'}</span></summary>`;
+    if(!ms.length)return `<details class="pd" data-k="${d.k}"${open.has(d.k)?' open':''}>${head}<p class="tbd">Die Paarungen stehen erst nach der vorigen Runde fest. Trag das Match unten selbst ein.</p></details>`;
+    let body='';
+    for(const s of ['N','A']){const ss=ms.filter(m=>m.s===s);if(ss.length)body+=`<p class="ses">${SES[s][2]}</p>`+ss.map(m=>mRow(m,pm,'plan')).join('')}
+    return `<details class="pd" data-k="${d.k}"${open.has(d.k)?' open':''}>${head}${body}</details>`;
+  }).join('');
+};
+
+/* ---------- Sammelalbum ---------- */
+const PL=R1.flatMap((r,i)=>[{n:r[2],i:i+1,v:'a'},{n:r[3],i:i+1,v:'b'}]);
+const norm=s=>clean(s).normalize('NFD').replace(/[̀-ͯ]/g,'').replace(/\./g,'').toLowerCase();
+const PN=Object.fromEntries(PL.map(p=>[norm(p.n),p.n]));
+const SN={};
+for(const p of PL)for(const k of new Set([norm(sur(p.n)),norm(p.n.split(' ').pop())]))(SN[k]=SN[k]||[]).push(p.n);
+const canon=s=>{const n=norm(s);if(!n)return null;if(PN[n])return PN[n];const c=SN[n];return c&&c.length===1?c[0]:null};
+const grant=(name,l,from,t)=>{const c=canon(name);if(!c)return null;const o=X.alb[c];if(o&&o.l>=l)return null;const now=t||Date.now(),n=Object.assign({},o||{t:now,f:from},{l});if(l>=2&&!n.g)n.g=now;if(l===3&&!n.d)n.d=now;X.alb[c]=n;return[c,l,!o]};
+const credit=()=>{
+  const m=X.cur,it=MODES.match.items(),h=it.filter(x=>x.on).length;if(!h)return[];
+  const l=h===16?3:wonOf(4,it).length?2:1;
+  return[m.a,m.b].map(n=>grant(n,l,m.a+' – '+m.b)).filter(Boolean);
+};
+const LVN=['Fehlt','Im Album','Gold','Diamant'];
+const LVT=['Noch nicht gesammelt','Im Album','Gold-Karte','Diamant-Karte'];
+const R1DAYS=[...new Set(R1.map(r=>r[0]))];
+const ini=n=>{const p=clean(n).replace(/\./g,'').split(' ');return(p[0][0]+(p.length>1?p[p.length-1][0]:'')).toUpperCase()};
+let aF='all',pp=null;
+const alCount=()=>{const lv=n=>X.alb[n]?X.alb[n].l:0;return{got:PL.filter(p=>lv(p.n)).length,gd:PL.filter(p=>lv(p.n)===2).length,dmd:PL.filter(p=>lv(p.n)===3).length}};
+const renderA=()=>{
+  const lv=n=>X.alb[n]?X.alb[n].l:0,{got,gd,dmd}=alCount(),TOK=tipWinners();
+  $('al-s').textContent=starCount();
+  $('al-n').textContent=got+'/128';
+  $('al-bar').style.width=(got/128*100).toFixed(1)+'%';
+  $('al-g').textContent=gd;$('al-d').textContent=dmd;
+  const ok=p=>aF==='all'||(aF==='miss'&&!lv(p.n))||(aF==='got'&&lv(p.n)>0)||(aF==='gold'&&lv(p.n)>=2)||(aF==='ger'&&CC[p.n]==='GER');
+  const el=$('album'),first=!el.firstChild;
+  const open=new Set([...el.querySelectorAll('details[open]')].map(d=>d.dataset.k));
+  if(first){const tk=todayKey();open.add(R1DAYS.find(d=>d>=tk)||R1DAYS[R1DAYS.length-1]);for(const d of R1DAYS)if(PL.some(p=>R1[p.i-1][0]===d&&lv(p.n)))open.add(d)}
+  const html=R1DAYS.map(k=>{
+    const all=PL.filter(p=>R1[p.i-1][0]===k),ps=all.filter(ok),c=all.filter(p=>lv(p.n)).length;
+    if(!ps.length)return '';
+    return `<details class="pd" data-k="${k}"${open.has(k)||aF!=='all'?' open':''}><summary>Erstrunde ${esc(wd(k)+' '+dm(k))}<b class="${c===all.length?'full':''}">${c}/${all.length}</b></summary><div class="ag">${ps.map(p=>{const l=lv(p.n);return `<button type="button" class="pc l${l}" data-p="${esc(p.n)}" aria-label="${esc(p.n+', '+LVN[l]+(TOK.has(p.n)?', Sieg richtig getippt':''))}">${TOK.has(p.n)?'<span class="tk" aria-hidden="true">✓</span>':''}<span class="av" style="--f:${flagOf(p.n)}" aria-hidden="true"><b>${esc(ini(p.n))}</b></span><span>${esc(p.n)}</span><span class="st">${LVN[l]}</span></button>`}).join('')}</div></details>`;
+  }).join('');
+  el.innerHTML=html||'<p class="lead">Hier ist gerade niemand. Probier einen anderen Filter.</p>';
+};
+const openPlayer=(n,from)=>{
+  pp=PL.find(p=>p.n===n);if(!pp)return;
+  last=from;
+  const o=X.alb[n],l=o?o.l:0,m=byMid['r1-'+pp.i],opp=r1p(pp.i,pp.v==='a'?'b':'a'),rt=ROUTE_OF[n],c=CC[n];
+  $('ps-av').style.setProperty('--f',flagOf(n));$('ps-av').innerHTML=`<b>${esc(ini(n))}</b>`;
+  $('pst').textContent=LVT[l]+(tipWinners().has(n)?' · Sieg richtig getippt':'');
+  $('psn').textContent=n;
+  $('psk').textContent=NICK[n]?'„'+NICK[n]+'“':'';
+  const rows=[['Land',c?CN[c]+(c==='GER'?' (einer von neun Deutschen)':''):'k. A.'],['Weltrangliste',rankTxt(n)],['Qualifiziert über',rt?RTXT[rt]:'k. A.']];
+  if(TITLE[n])rows.push(['Erfolge',TITLE[n]]);
+  rows.push(['Erstrunde',`${dayWord(m.t)}, ${m.k?'ca. ':''}${hm(m.t)} Uhr gegen ${opp}`]);
+  $('psf').innerHTML=rows.map(([k,v])=>`<dt>${esc(k)}</dt><dd>${esc(v)}</dd>`).join('');
+  $('psw').textContent=o?`Im Album seit ${fmtD(o.t)}, geholt bei ${o.f}. `+(l===1?'Mit einem Bingo in einem seiner Matches wird die Karte Gold.':l===2?'Mit einem Blackout wird sie zum Diamanten.':'Mehr geht nicht.'):'Spiel ein Match-Bingo mit ihm und hak mindestens ein Feld ab, dann kommt er ins Album.';
+  $('psgo').textContent=X.cur.mid===m.id?'Zur Karte von diesem Match':'Bingo für sein Erstrundenmatch';
+  $('ps').hidden=false;$('psgo').focus();
+};
+
+/* ---------- Sieger-Tipp ---------- */
+const resOf=r=>{if(r.res==='a'||r.res==='b')return r.res;if(r.mid&&/^r1-/.test(r.mid)){const w=X.win[r.mid];if(w==='a'||w==='b')return w}return null};
+const curRec=()=>{const m=X.cur,it=MODES.match.items();return{a:m.a,b:m.b,t:m.t,mid:m.mid||null,tip:m.tip||null,res:m.res||null,hits:it.filter(x=>x.on).length,bingos:wonOf(4,it).length,mk:Object.entries(m.marks).map(([i,ts])=>[ts,BM[m.cells[+i].id].t])}};
+const allRecs=()=>[curRec(),...X.past];
+const tipStats=()=>{let n=0,ok=0;for(const r of allRecs()){const v=resOf(r);if(r.tip&&v){n++;if(r.tip===v)ok++}}return{n,ok}};
+const tipWinners=()=>{const s=new Set();for(const r of allRecs()){const v=resOf(r);if(r.tip&&v&&r.tip===v){const c=canon(v==='a'?r.a:r.b);if(c)s.add(c)}}return s};
+const setRes=(rec,v)=>{rec.res=v;if(rec.mid&&/^r1-/.test(rec.mid)){if(v)X.win[rec.mid]=v;else delete X.win[rec.mid]}};
+const resToast=rec=>{const v=resOf(rec);if(!v||!rec.tip)return;if(rec.tip===v){const c=canon(v==='a'?rec.a:rec.b);toast(c?`Richtig getippt! ${short(c)} bekommt einen Haken im Album.`:'Richtig getippt!')}else toast('Tipp daneben. Beim nächsten Match klappt’s.')};
+const renderTip=()=>{
+  const m=X.cur,h=Object.keys(m.marks).length,r=resOf(m),A=esc(short(m.a)),B=esc(short(m.b)),nm=v=>esc(v==='a'?m.a:m.b);
+  let x;
+  if(r)x=`<p><b>${nm(r)}</b> hat gewonnen. ${m.tip?(m.tip===r?'<span class="ok">Dein Tipp war richtig.</span>':'<span class="no">Dein Tipp lag daneben.</span>'):'Du hattest keinen Tipp abgegeben.'} <button type="button" class="lnk" data-tr="x">ändern</button></p>`;
+  else if(!m.tip&&!h)x=`<p class="q">Dein Tipp vor dem Match: <b>Wer gewinnt?</b></p><div class="tb"><button type="button" data-tt="a">${A}</button><button type="button" data-tt="b">${B}</button></div>`;
+  else x=`<p class="q">${m.tip?`Dein Tipp: <b>${nm(m.tip)}</b>${h?' (fest, die Karte läuft schon)':' <button type="button" class="lnk" data-tt="x">ändern</button>'}`:'Kein Tipp abgegeben, die Karte läuft schon.'}</p><p class="q" style="margin-top:8px">Nach dem Match: <b>Wer hat gewonnen?</b></p><div class="tb"><button type="button" data-tr="a">${A}</button><button type="button" data-tr="b">${B}</button></div>`;
+  $('tip').innerHTML=x;
+};
+
+/* ---------- Tagesaufgaben ---------- */
+const dayKeyOf=ts=>{const d=new Date(ts-4*3600e3);return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')};
+const allMarks=()=>{
+  const o=[];
+  for(const[id,ts]of Object.entries(W.marks))if(BW[id])o.push([ts,BW[id].t]);
+  for(const r of Object.values(D.days))if(okRec(r))for(const[id,ts]of Object.entries(r.marks))if(BD[id])o.push([ts,BD[id].t]);
+  for(const r of allRecs())for(const m of r.mk||[])if(Array.isArray(m))o.push(m);
+  return o;
+};
+const ctxAll=()=>({recs:allRecs(),marks:allMarks()});
+const TASKS=[
+ {id:'new',ok:d=>d.k<='2026-12-23',n:d=>d.m>=6?4:2,l:n=>`Hol ${n} neue Spieler fürs Album`,v:d=>Object.values(X.alb).filter(o=>o.t&&dayKeyOf(o.t)===d.k).length},
+ {id:'gold',ok:()=>true,n:()=>1,l:()=>'Mach eine Gold-Karte im Album',v:d=>Object.values(X.alb).filter(o=>o.g&&dayKeyOf(o.g)===d.k).length},
+ {id:'cards',ok:()=>true,n:d=>Math.min(3,d.m),l:n=>n===1?'Spiel eine Match-Karte':`Spiel ${n} Match-Karten`,v:(d,c)=>c.recs.filter(r=>r.hits>0).length},
+ {id:'eve',ok:d=>SCHED.some(m=>m.day===d.k&&m.s==='A'),n:()=>1,l:()=>'Spiel ein Match der Abendsession',v:(d,c)=>c.recs.filter(r=>r.hits>0&&r.mid&&byMid[r.mid]&&byMid[r.mid].s==='A').length},
+ {id:'ticks',ok:()=>true,n:d=>d.m>=4?15:8,l:n=>`Hak ${n} Felder ab, egal wo`,v:(d,c)=>c.marks.length},
+ {id:'dbingo',ok:()=>true,n:()=>1,l:()=>'Bingo auf der Tageskarte',v:d=>{const r=D.days[d.k];return okRec(r)?LN[5].filter(L=>L.every(i=>r.cells[i]==='free'||!!r.marks[r.cells[i]])).length:0}},
+ {id:'tipok',ok:()=>true,n:()=>1,l:()=>'Tipp einen Sieger richtig',v:(d,c)=>c.recs.filter(r=>r.tip&&r.tip===resOf(r)).length},
+ {id:'tips',ok:d=>d.m>=2,n:d=>Math.min(3,d.m),l:n=>`Gib ${n} Sieger-Tipps ab`,v:(d,c)=>c.recs.filter(r=>r.tip).length},
+ {id:'hard',ok:()=>true,n:()=>1,l:()=>'Hak ein schweres Feld ab',v:(d,c)=>c.marks.filter(m=>m[1]===3).length}
+];
+const tasksFor=d=>shuf(TASKS.filter(t=>t.ok(d)),rng(hash(D.salt+'|tasks|'+d.k))).slice(0,3);
+const evalTasks=(d,all=ctxAll())=>{
+  const c={recs:all.recs.filter(r=>dayKeyOf(r.t)===d.k),marks:all.marks.filter(m=>dayKeyOf(m[0])===d.k)};
+  return tasksFor(d).map(t=>{const n=t.n(d),v=Math.min(n,t.v(d,c));return{id:t.id,l:t.l(n),n,v,done:v>=n}});
+};
+const dayStar=(d,all)=>evalTasks(d,all).every(t=>t.done);
+const starCount=()=>{const all=ctxAll();return DAYS.filter(d=>d.i<=cur&&dayStar(d,all)).length};
+const renderTasks=()=>{
+  const d=DAYS[cur],ts=evalTasks(d),n=ts.filter(t=>t.done).length,tk=todayKey();
+  $('tasks').innerHTML=`<h3>Tagesaufgaben<span class="${n===ts.length?'full':''}">${n===ts.length?'★ Stern geholt':n+'/'+ts.length}</span></h3><ul>${ts.map(t=>`<li class="${t.done?'done':''}"><span class="ck" aria-hidden="true"></span><span class="tx">${esc(t.l)}</span><span class="pr">${t.v}/${t.n}</span></li>`).join('')}</ul><p class="hint">${d.k>tk?`Zählt erst ab ${esc(lng(d.k))}.`:d.k===tk?'Schaffst du heute alle drei, bekommt der Tag einen Stern.':'Es zählt nur, was an diesem Tag passiert ist.'}</p>`;
+};
+let tSt=null;
+const starCel=()=>{if(ST.cel==='0'){toast('Stern! Alle drei Tagesaufgaben geschafft.');return}const go=()=>{$('celt').textContent='Stern!';$('cels').textContent='Alle drei Tagesaufgaben geschafft.';$('cel').hidden=false;clearTimeout(celT);celT=setTimeout(()=>{$('cel').hidden=true},2800)};if(!$('cel').hidden)setTimeout(go,2900);else go()};
+const checkTasks=init=>{
+  const tk=todayKey(),d=DAYS.find(x=>x.k===tk);
+  if(!d){tSt=null;return}
+  const ts=evalTasks(d),done=ts.filter(t=>t.done).map(t=>t.id);
+  if(!init&&tSt&&tSt.k===tk){const nw=ts.filter(t=>t.done&&!tSt.done.includes(t.id));if(nw.length){if(done.length===ts.length)starCel();else for(const t of nw)toast('Aufgabe geschafft: '+t.l)}}
+  tSt={k:tk,done};
+};
+
+/* ---------- Heute ---------- */
+const renderHome=()=>{
+  const tk=todayKey(),d=DAYS[cur],today=d.k===tk,now=new Date();
+  $('h-date').textContent=now.toLocaleDateString('de-DE',{weekday:'long',day:'numeric',month:'long'});
+  if(dstate==='over'){$('h-title').textContent='Die WM ist vorbei';$('h-sub').textContent='Schau dir im Album an, wen du gesammelt hast.'}
+  else if(today){$('h-title').textContent=`Spieltag ${d.i+1} · ${d.r}`;$('h-sub').textContent=`${d.m} ${d.m===1?'Match':'Matches'} heute im Ally Pally. Tipp unten auf ein Match, und die Karte ist fertig.`}
+  else{$('h-title').textContent='Heute spielfrei';$('h-sub').textContent=`Weiter geht's am ${lng(d.k)} mit Spieltag ${d.i+1} (${d.r}).`}
+  renderNext();renderTasks();
+  const w=MODES.wm.items(),wb=wonOf(5,w).length,dy=MODES_DAY_TODAY(),{got,gd}=alCount(),tq=tipStats();
+  const tile=(go,lbl,big,sub,g)=>`<button type="button" class="tile" data-go="${go}"><span>${lbl}</span><b>${big}</b><small class="${g?'g':''}">${sub}</small></button>`;
+  $('tiles').innerHTML=
+    tile('wm','Ganze WM',w.filter(x=>x.on&&!x.free).length+'/24',wb?`${wb} ${wb===1?'Bingo':'Bingos'}`:'noch kein Bingo',wb>0)+
+    tile('spieltag',today?'Tageskarte heute':'Nächste Tageskarte',dy.h+'/24',dy.b?`${dy.b} ${dy.b===1?'Bingo':'Bingos'}`:'noch kein Bingo',dy.b>0)+
+    tile('album','Album',got+'/128',gd?`${gd} Gold`:'Spieler gesammelt',gd>0)+
+    tile('tipps','Sieger-Tipps',tq.n?tq.ok+'/'+tq.n:'–',tq.n?'richtig getippt':'noch keine Tipps',false);
+  topSub();
+};
+const topSub=()=>{const d=DAYS[cur],today=d.k===todayKey();$('top-sub').textContent=dstate==='over'?'WM vorbei':today?`Heute: Spieltag ${d.i+1} · ${d.r}`:`Nächster Spieltag: ${wd(d.k)} ${dm(d.k)}`};
+const MODES_DAY_TODAY=()=>{const r=rec(cur);const h=r.cells.filter(id=>id!=='free'&&r.marks[id]).length;const b=LN[5].filter(L=>L.every(i=>r.cells[i]==='free'||!!r.marks[r.cells[i]])).length;return{h,b}};
+
+/* ---------- gemeinsamer Motor ---------- */
+let W=null,D=null,X=null,tab='wm';
+const itemFrom=(p,free,on,ts)=>({t:p.t,free,html:esc(p.l),plain:plain(p.l),desc:p.d,on,ts});
+const MODES={
+  wm:{size:5,done:'Die ganze Karte ist voll.',
+    items:()=>W.cells.map(id=>itemFrom(BW[id],id==='free',id==='free'||!!W.marks[id],W.marks[id])),
+    toggle:i=>{const id=W.cells[i];if(W.marks[id])delete W.marks[id];else W.marks[id]=Date.now();sv(KW,W)}},
+  day:{size:5,done:'Die ganze Tageskarte ist voll.',
+    items:()=>{const r=rec(sel);return r.cells.map(id=>itemFrom(BD[id],id==='free',id==='free'||!!r.marks[id],r.marks[id]))},
+    toggle:i=>{const r=rec(sel),id=r.cells[i];if(r.marks[id])delete r.marks[id];else r.marks[id]=Date.now();sv(KD,D)}},
+  match:{size:4,done:'Alle 16 Felder in einem Match.',
+    items:()=>X.cur.cells.map((c,i)=>({t:BM[c.id].t,free:false,html:mhtml(X.cur,c),plain:mtxt(X.cur,c,'l'),desc:mtxt(X.cur,c,'d'),on:!!X.cur.marks[i],ts:X.cur.marks[i]})),
+    toggle:i=>{const m=X.cur;if(m.marks[i])delete m.marks[i];else m.marks[i]=Date.now();sv(KM,X)}}
+};
+const wonOf=(size,it)=>LN[size].filter(L=>L.every(i=>it[i].on));
+const drawGrid=k=>{
+  const md=MODES[k],it=md.items(),w=wonOf(md.size,it),inL=new Set(w.flat());
+  $(k+'-grid').innerHTML=it.map((x,i)=>`<button type="button" class="c${x.on?' on':''}${inL.has(i)?' ln':''}${x.free?' free':''}" data-i="${i}" aria-pressed="${x.on}" aria-label="${esc(x.plain)}${x.on&&!x.free?', abgehakt':''}"><span class="dots" aria-hidden="true">${'<i></i>'.repeat(x.t)}</span><span>${x.html}</span>${x.on&&!x.free?DART:''}</button>`).join('');
+  const hits=it.filter(x=>x.on&&!x.free).length,total=it.filter(x=>!x.free).length,all=it.every(x=>x.on);
+  $(k+'-n').textContent=hits+'/'+total;
+  $(k+'-b').textContent=all?'Voll':w.length;
+  $(k+'-bf').classList.toggle('hot',w.length>0);
+  return{it,w,hits,all};
+};
+
+const renderW=()=>{
+  const g=drawGrid('wm');
+  $('wm-seed').textContent='#'+W.seed;
+  $('wm-bl').textContent=g.all?'Blackout!':(g.w.length===1?'Bingo':'Bingos');
+  const now=new Date(),a=new Date(now.getFullYear(),now.getMonth(),now.getDate());
+  const dd=Math.round((new Date(2027,0,3)-a)/864e5);
+  if(dd>1){$('wm-d').textContent=dd;$('wm-dl').textContent='Tage bis zum Finale'}
+  else if(dd===1){$('wm-d').textContent='1';$('wm-dl').textContent='Tag bis zum Finale'}
+  else if(dd===0){$('wm-d').textContent='Heute';$('wm-dl').textContent='ist Finale'}
+  else{$('wm-d').textContent='Aus';$('wm-dl').textContent='Die WM ist vorbei'}
+  const h=Object.entries(W.marks).filter(([k])=>W.cells.includes(k)).sort((x,y)=>y[1]-x[1]);
+  $('wm-hist').innerHTML=h.length?h.map(([k,t])=>`<li><time>${esc(fmt(t))}</time><b>${esc(plain(BW[k].l))}</b></li>`).join(''):'<li class="empty">Noch nichts abgehakt. Tippe auf ein Feld, sobald es passiert.</li>';
+};
+
+const renderD=scroll=>{
+  const day=DAYS[sel],g=drawGrid('day');
+  $('days').innerHTML=DAYS.map(d=>{
+    const lock=d.i>cur,x=D.days[d.k],bn=okRec(x)?LN[5].filter(L=>L.every(i=>x.cells[i]==='free'||!!x.marks[x.cells[i]])).length:0;
+    return `<button type="button" class="day${d.i===sel?' sel':''}${d.i===cur&&dstate==='play'?' now':''}" data-i="${d.i}" ${lock?'disabled':''} aria-label="${esc(lng(d.k)+', '+d.r+(lock?', noch gesperrt':''))}">${esc(wd(d.k)+' '+dm(d.k))}<small>${esc(d.s)}</small>${bn?`<span class="bg">${bn}</span>`:''}${!lock&&dayStar(d)?'<span class="sr" aria-hidden="true">★</span>':''}</button>`;
+  }).join('');
+  if(scroll){const c=$('days'),b=c.querySelector('.sel');if(b)c.scrollLeft=b.offsetLeft-c.clientWidth/2+b.clientWidth/2}
+  const head=`Spieltag ${day.i+1} von 20 · ${day.r} · ${day.m} ${day.m===1?'Match':'Matches'}`;
+  let note;
+  if(sel===cur&&dstate==='play')note=`<b>Heute, ${esc(lng(day.k))}.</b> ${esc(head)}.`;
+  else if(sel===cur&&dstate==='rest')note=`<b>Heute ist spielfrei.</b> Deine Karte für ${esc(lng(day.k))} liegt schon bereit. ${esc(head)}.`;
+  else if(sel===cur&&dstate==='before')note=`<b>Bald geht's los.</b> Deine erste Karte gilt für ${esc(lng(day.k))}.`;
+  else if(sel===cur&&dstate==='over')note=`<b>Die WM ist vorbei.</b> Hier ist deine Finalkarte. ${esc(head)}.`;
+  else note=`<b>${esc(lng(day.k))}</b> ist schon gespielt. ${esc(head)}. Du kannst noch nachtragen.`;
+  $('day-note').innerHTML=note;
+  $('day-bl').textContent=g.all?'Blackout!':(g.w.length===1?'Bingo an dem Tag':'Bingos an dem Tag');
+  let tot=0,dn=0;
+  for(const d of DAYS){const x=D.days[d.k];if(okRec(x)){const b=LN[5].filter(L=>L.every(i=>x.cells[i]==='free'||!!x.marks[x.cells[i]])).length;tot+=b;if(b)dn++}}
+  $('day-tot').textContent=tot;
+  $('day-totl').textContent=tot?`Bingos an ${dn} ${dn===1?'Tag':'Tagen'}`:'Bingos insgesamt';
+  $('day-mix').hidden=sel!==cur;
+};
+
+const renderM=()=>{
+  const m=X.cur,g=drawGrid('match');
+  $('vs').innerHTML=`${esc(m.a)} <small>vs.</small> ${esc(m.b)}`;
+  $('match-bl').textContent=g.all?'Blackout!':(g.w.length===1?'Bingo':'Bingos');
+  const played=X.past.length,pb=X.past.reduce((s,x)=>s+(+x.bingos||0),0);
+  const tq=tipStats();
+  $('match-tot').textContent=tq.n?tq.ok+'/'+tq.n:'–';
+  $('match-totl').textContent=tq.n?'Tipps richtig':'Noch keine Tipps';
+  renderTip();
+  renderNext();renderPlan();
+  $('match-hist').innerHTML=X.past.length?X.past.map((x,i)=>{const r=resOf(x);const tp=x.tip?(r?(x.tip===r?' · <span class="g">Tipp richtig</span>':' · Tipp daneben'):` · Sieger? <span class="hb"><button type="button" data-hr="${i}" data-v="a">${esc(short(x.a))}</button><button type="button" data-hr="${i}" data-v="b">${esc(short(x.b))}</button></span>`):'';return `<li><time>${esc(fmtD(x.t))}</time><b>${esc(x.a)} – ${esc(x.b)}</b><span class="m">${esc(x.hits)}/16${x.bingos?` · <span class="g">${esc(x.bingos)} ${x.bingos===1?'Bingo':'Bingos'}</span>`:''}${tp}</span></li>`}).join(''):'<li class="empty">Noch keine abgeschlossenen Matches. Sobald du eine neue Karte startest, landet das aktuelle Match hier.</li>';
+};
+const renderTab=(k,scroll)=>{if(k==='home')renderHome();else if(k==='wm')renderW();else if(k==='day')renderD(scroll);else if(k==='match')renderM();else renderA()};
+
+/* ---------- Dialoge ---------- */
+let sk='wm',si=-1,last=null,cfFn=null;
+const openSheet=(k,i)=>{
+  sk=k;si=i;last=document.activeElement;
+  const x=MODES[k].items()[i];
+  $('stier').textContent=x.free?'Freifeld':'Schwierigkeit: '+T[x.t];
+  $('st').textContent=x.plain;
+  $('sd').textContent=x.desc;
+  $('swhen').textContent=x.on&&x.ts?'Abgehakt am '+fmt(x.ts):'';
+  $('sgo').hidden=x.free;
+  $('sgo').textContent=x.on?'Haken entfernen':'Ist passiert – abhaken';
+  $('sgo').className=x.on?'btn dark':'btn red';
+  $('ov').hidden=false;
+  (x.free?$('sx'):$('sgo')).focus();
+};
+const close=()=>{$('set').hidden=true;$('ov').hidden=true;$('cf').hidden=true;$('pk').hidden=true;$('ps').hidden=true;$('help').hidden=true;if(last&&last.focus)last.focus()};
+const ask=(title,text,yes,fn,from)=>{last=from;cfFn=fn;$('cft').textContent=title;$('cfd').textContent=text;$('cfy').textContent=yes;$('cf').hidden=false;$('cfn').focus()};
+let celT=0;
+const celebrate=(n,all,done)=>{
+  if(ST.cel==='0'){toast(all?'Blackout! '+done:(n===1?'Bingo! Deine erste Reihe ist komplett.':'Bingo! '+n+' Reihen komplett.'));return}
+  $('celt').textContent=all?'Blackout!':'Bingo!';
+  $('cels').textContent=all?done:(n===1?'Deine erste Reihe ist komplett.':n+' Reihen komplett.');
+  $('cel').hidden=false;clearTimeout(celT);celT=setTimeout(()=>{$('cel').hidden=true},2800);
+};
+let toT=0;
+const tQ=[];
+const tShow=()=>{if(!tQ.length){$('toast').hidden=true;return}$('toast').textContent=tQ.shift();$('toast').hidden=false;clearTimeout(toT);toT=setTimeout(tShow,2400)};
+const toast=(m,force)=>{if(ST.toast==='0'&&!force)return;tQ.push(m);if($('toast').hidden)tShow()};
+const copy=async t=>{try{await navigator.clipboard.writeText(t);toast('Kopiert – ab damit in den Gruppenchat.')}catch(err){toast('Kopieren hat hier leider nicht geklappt.')}};
+
+/* ---------- Ereignisse ---------- */
+document.addEventListener('click',e=>{const c=e.target.closest('.grid .c');if(c)openSheet(c.closest('.grid').dataset.k,+c.dataset.i)});
+$('sgo').addEventListener('click',()=>{
+  const md=MODES[sk];if(si<0)return;
+  const before=wonOf(md.size,md.items()).length;
+  md.toggle(si);
+  const ch=sk==='match'?credit():[];
+  if(ch.length)sv(KM,X);
+  close();renderTab(sk,false);
+  const it=md.items(),after=wonOf(md.size,it).length;
+  if(after>before)celebrate(after,it.every(x=>x.on),md.done);
+  if(ch.length){const names=ch.map(c=>short(c[0])).join(' und '),l=Math.max(...ch.map(c=>c[1]));toast(ch.every(c=>c[2])&&l===1?`Neu im Album: ${names}`:`${LVT[l]}: ${names}`)}
+  checkTasks();
+});
+$('sx').addEventListener('click',close);
+$('cfn').addEventListener('click',close);
+$('cfy').addEventListener('click',()=>{const f=cfFn;cfFn=null;close();if(f)f()});
+$('ov').addEventListener('click',e=>{if(e.target===$('ov'))close()});
+$('cf').addEventListener('click',e=>{if(e.target===$('cf'))close()});
+$('cel').addEventListener('click',()=>{$('cel').hidden=true});
+document.addEventListener('keydown',e=>{if(e.key==='Escape'){close();$('cel').hidden=true}});
+
+$('name').addEventListener('input',e=>{W.name=e.target.value.slice(0,24);sv(KW,W)});
+$('set-name').addEventListener('input',e=>{W.name=e.target.value.slice(0,24);$('name').value=W.name;sv(KW,W)});
+$('wm-new').addEventListener('click',e=>{
+  const n=Object.keys(W.marks).filter(k=>W.cells.includes(k)).length;
+  ask('Neue Karte ziehen?',n?`Deine ${n} Haken auf Karte #${W.seed} sind dann weg. Die neue Karte wird frisch gemischt.`:`Karte #${W.seed} wird gegen eine frisch gemischte getauscht.`,'Ja, neue Karte',()=>{W=newW(W.name);sv(KW,W);renderW();toast('Neue Karte #'+W.seed+' – viel Glück!')},e.currentTarget);
+});
+$('wm-copy').addEventListener('click',()=>{
+  const it=MODES.wm.items(),w=wonOf(5,it).length,all=it.every(x=>x.on),h=it.filter(x=>x.on&&!x.free).length;
+  copy(`Darts-WM-Bingo${W.name?' von '+W.name:''} (Karte #${W.seed}): ${h}/24 Felder, ${all?'BLACKOUT!':w+(w===1?' Bingo':' Bingos')}`);
+});
+
+$('days').addEventListener('click',e=>{const b=e.target.closest('.day');if(b&&!b.disabled){sel=+b.dataset.i;renderD(false)}});
+$('day-mix').addEventListener('click',e=>{
+  const r=rec(sel),n=r.cells.filter(id=>id!=='free'&&r.marks[id]).length;
+  ask('Karte neu mischen?',n?`Deine ${n} Haken auf dieser Tageskarte sind dann weg.`:'Du bekommst für diesen Spieltag eine frisch gemischte Karte.','Ja, neu mischen',()=>{const day=DAYS[sel],r2=rec(sel);r2.mix=(r2.mix||0)+1;r2.cells=makeCells(day,r2.mix);r2.marks={};sv(KD,D);renderD(false);toast('Frisch gemischt – viel Glück!')},e.currentTarget);
+});
+$('day-copy').addEventListener('click',()=>{
+  const day=DAYS[sel],it=MODES.day.items(),w=wonOf(5,it).length,all=it.every(x=>x.on),h=it.filter(x=>x.on&&!x.free).length;
+  copy(`Darts-WM Spieltag-Bingo, ${wd(day.k)} ${dm(day.k)} (${day.r}): ${h}/24 Felder, ${all?'BLACKOUT!':w+(w===1?' Bingo':' Bingos')}`);
+});
+
+$('match-copy').addEventListener('click',()=>{
+  const m=X.cur,it=MODES.match.items(),w=wonOf(4,it).length,h=it.filter(x=>x.on).length;
+  copy(`Darts-WM Match-Bingo, ${m.a} vs. ${m.b}: ${h}/16 Felder, ${h===16?'BLACKOUT!':w+(w===1?' Bingo':' Bingos')}`);
+});
+let mv='card';
+const setMv=v=>{mv=v;for(const x of ['card','plan','hist'])$('mv-'+x).hidden=x!==v;for(const b of $('seg').children){b.classList.toggle('sel',b.dataset.mv===v);b.setAttribute('aria-pressed',String(b.dataset.mv===v))}};
+$('seg').addEventListener('click',e=>{const b=e.target.closest('button');if(b){setMv(b.dataset.mv);window.scrollTo(0,0)}});
+$('match-next').addEventListener('click',()=>{setMv('plan');window.scrollTo(0,0)});
+const startMatch=(a,b,mid)=>{
+  const m=X.cur,it=MODES.match.items(),h=it.filter(x=>x.on).length;
+  if(h>0||m.tip){X.past.unshift({a:m.a,b:m.b,t:m.t,hits:h,bingos:wonOf(4,it).length,mid:m.mid||null,tip:m.tip||null,res:m.res||null,mk:Object.entries(m.marks).map(([i,ts])=>[ts,BM[m.cells[+i].id].t])});X.past=X.past.slice(0,200)}
+  X.cur=newMatch(a,b);
+  if(mid)X.cur.mid=mid;
+  sv(KM,X);
+  if(tab!=='match')go('match');
+  setMv('card');renderM();window.scrollTo(0,0);
+  toast(`Neue Karte: ${X.cur.a} vs. ${X.cur.b}`);
+  checkTasks();
+};
+$('form').addEventListener('submit',e=>{
+  e.preventDefault();
+  startMatch($('pa').value,$('pb').value,null);
+  $('pa').value='';$('pb').value='';
+});
+let pk=null;
+const drawPick=()=>{
+  const m=pk.m;
+  for(const sd of ['a','b']){
+    const n=sd==='a'?m.pa:m.pb;
+    $('pk'+sd).innerHTML=['a','b'].map(v=>`<button type="button" data-s="${sd}" data-v="${v}" class="${pk[sd]===v?'sel':''}" aria-pressed="${pk[sd]===v}">${esc(r1p(n,v))}</button>`).join('');
+  }
+  $('pky').disabled=!(pk.a&&pk.b);
+};
+const openPick=(m,from)=>{
+  last=from;
+  pk={m,a:X.win['r1-'+m.pa]||null,b:X.win['r1-'+m.pb]||null};
+  drawPick();$('pk').hidden=false;
+  const f=$('pk').querySelector('.pick button');if(f)f.focus();
+};
+$('pk').addEventListener('click',e=>{
+  if(e.target===$('pk')){close();return}
+  const b=e.target.closest('.pick button');if(!b)return;
+  pk[b.dataset.s]=b.dataset.v;drawPick();
+});
+$('pkn').addEventListener('click',close);
+$('pky').addEventListener('click',()=>{
+  if(!pk||!pk.a||!pk.b)return;
+  const m=pk.m;
+  X.win['r1-'+m.pa]=pk.a;X.win['r1-'+m.pb]=pk.b;
+  const a=r1p(m.pa,pk.a),b=r1p(m.pb,pk.b);
+  last=null;close();startMatch(a,b,m.id);
+});
+document.addEventListener('click',e=>{
+  const b=e.target.closest('.nm');if(!b)return;
+  const m=byMid[b.dataset.m];if(!m)return;
+  if(X.cur.mid===m.id){if(tab!=='match')go('match');setMv('card');window.scrollTo(0,0);return}
+  if(m.rd===1)startMatch(m.a,m.b,m.id);
+  else openPick(m,b);
+});
+setInterval(()=>{if(tab==='home'&&!document.hidden&&$('pk').hidden&&$('ov').hidden)renderNext()},60000);
+
+$('tip').addEventListener('click',e=>{
+  const b=e.target.closest('button');if(!b)return;
+  const m=X.cur;
+  if(b.dataset.tt){if(Object.keys(m.marks).length)return;m.tip=b.dataset.tt==='x'?null:b.dataset.tt;if(m.tip)toast('Tipp gespeichert: '+short(m.tip==='a'?m.a:m.b))}
+  else if(b.dataset.tr){setRes(m,b.dataset.tr==='x'?null:b.dataset.tr);if(b.dataset.tr!=='x')resToast(m)}
+  else return;
+  sv(KM,X);renderM();checkTasks();
+});
+$('match-hist').addEventListener('click',e=>{
+  const b=e.target.closest('button[data-hr]');if(!b)return;
+  const x=X.past[+b.dataset.hr];if(!x)return;
+  setRes(x,b.dataset.v);sv(KM,X);renderM();resToast(x);checkTasks();
+});
+$('al-f').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;aF=b.dataset.f;for(const x of $('al-f').children){x.classList.toggle('sel',x===b);x.setAttribute('aria-pressed',String(x===b))}renderA()});
+$('album').addEventListener('click',e=>{const b=e.target.closest('.pc');if(b)openPlayer(b.dataset.p,b)});
+$('psx').addEventListener('click',close);
+$('ps').addEventListener('click',e=>{if(e.target===$('ps'))close()});
+$('psgo').addEventListener('click',()=>{
+  if(!pp)return;
+  const id='r1-'+pp.i,m=byMid[id];
+  last=null;close();
+  if(X.cur.mid!==id)startMatch(m.a,m.b,id);else{go('match');setMv('card');window.scrollTo(0,0)}
+});
+$('al-copy').addEventListener('click',()=>{const{got,gd,dmd}=alCount();copy(`Mein Darts-WM-Album: ${got}/128 Spieler, ${gd} Gold, ${dmd} Diamant`)});
+
+/* ---------- Navigation ---------- */
+const H2K={heute:'home',wm:'wm',spieltag:'day',match:'match',album:'album'};
+const K2H={home:'heute',wm:'wm',day:'spieltag',match:'match',album:'album'};
+const show=(k,scroll)=>{
+  const changed=k!==tab;tab=k;
+  for(const x of ['home','wm','day','match','album']){$('p-'+x).hidden=x!==k;const b=$('t-'+x);b.classList.toggle('sel',x===k);if(x===k)b.setAttribute('aria-current','page');else b.removeAttribute('aria-current')}
+  renderTab(k,scroll);
+  if(changed)window.scrollTo(0,0);
+};
+const go=k=>{try{if(location.hash!=='#'+K2H[k])location.hash=K2H[k]}catch(err){}if(k!==tab)show(k,true)};
+document.querySelector('.bnav').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const k=H2K[b.dataset.h];if(k===tab){window.scrollTo({top:0,behavior:'smooth'});return}go(k)});
+window.addEventListener('hashchange',()=>{const k=H2K[location.hash.slice(1)];if(k&&k!==tab)show(k,true)});
+$('tiles').addEventListener('click',e=>{const b=e.target.closest('.tile');if(!b)return;const g=b.dataset.go;if(g==='tipps'){go('match');setMv('hist')}else go(H2K[g])});
+const openHelp=(sec,from)=>{last=from;$('help').hidden=false;const h=sec&&$('help-'+sec);const sh=$('help').querySelector('.sh');sh.scrollTop=0;if(h)sh.scrollTop=h.getBoundingClientRect().top-sh.getBoundingClientRect().top-12;$('hx').focus({preventScroll:true})};
+$('qbtn').addEventListener('click',e=>openHelp(tab,e.currentTarget));
+document.addEventListener('click',e=>{const b=e.target.closest('[data-help]');if(b)openHelp(b.dataset.help,b)});
+$('hx').addEventListener('click',close);
+$('help').addEventListener('click',e=>{if(e.target===$('help'))close()});
+
+/* ---------- Einstellungen ---------- */
+const drawSet=()=>{for(const g of $('set').querySelectorAll('.opt'))for(const b of g.children){const on=ST[g.dataset.k]===b.dataset.v;b.classList.toggle('sel',on);b.setAttribute('aria-pressed',String(on))}};
+const openSet=from=>{last=from;drawSet();$('set-name').value=W.name||'';$('set').hidden=false;$('set').querySelector('.sh').scrollTop=0;$('setx').focus({preventScroll:true})};
+$('sbtn').addEventListener('click',e=>openSet(e.currentTarget));
+$('setx').addEventListener('click',close);
+$('set').addEventListener('click',e=>{
+  if(e.target===$('set')){close();return}
+  const b=e.target.closest('.opt button');if(!b)return;
+  ST[b.closest('.opt').dataset.k]=b.dataset.v;sv(KS,ST);applySet();drawSet();
+});
+const freshAll=()=>{locate();sel=cur;$('name').value=W.name||'';$('album').innerHTML='';$('plan').innerHTML='';tSt=null;checkTasks(true);renderTab(tab,true)};
+$('bk-copy').addEventListener('click',async()=>{
+  const code='DWB1:'+btoa(unescape(encodeURIComponent(JSON.stringify({wm:W,day:D,match:X}))));
+  try{await navigator.clipboard.writeText(code);toast('Sicherungscode kopiert. Auf dem anderen Gerät hier einfügen.',true)}
+  catch(err){$('bk-in').value=code;$('bk-in').focus();$('bk-in').select();toast('Kopieren ging nicht. Der Code steht jetzt im Feld darunter.',true)}
+});
+$('bk-load').addEventListener('click',e=>{
+  let d=null;
+  try{d=JSON.parse(decodeURIComponent(escape(atob($('bk-in').value.trim().replace(/^DWB1:/,'')))))}catch(err){}
+  if(!d||!okW(d.wm)||!okD(d.day)||!okX(d.match)){toast('Der Code passt nicht. Kopier ihn noch mal ganz.',true);return}
+  ask('Spielstand laden?','Dein jetziger Stand auf diesem Gerät wird durch den Code ersetzt.','Ja, laden',()=>{
+    W=d.wm;D=d.day;X=d.match;if(!X.win||typeof X.win!=='object')X.win={};if(!X.alb||typeof X.alb!=='object')X.alb={};
+    sv(KW,W);sv(KD,D);sv(KM,X);$('bk-in').value='';freshAll();toast('Spielstand geladen.',true);
+  },e.currentTarget);
+});
+$('reset').addEventListener('click',e=>{
+  ask('Alles zurücksetzen?','Alle Karten, Haken, Tipps, Sterne und dein Album auf diesem Gerät werden gelöscht. Das lässt sich nicht rückgängig machen.','Ja, alles löschen',()=>{
+    const nm=W.name;W=newW(nm);D={v:1,salt:Math.floor(Math.random()*1e9),days:{}};
+    const nx=SCHED.find(m=>m.rd===1&&m.t+SLOT>Date.now());
+    X={v:1,cur:nx?Object.assign(newMatch(nx.a,nx.b),{mid:nx.id}):newMatch('',''),past:[],win:{},alb:{}};
+    sv(KW,W);sv(KD,D);sv(KM,X);freshAll();toast('Alles zurückgesetzt. Viel Glück!',true);
+  },e.currentTarget);
+});
+
+/* ---------- Dartboard ---------- */
+const drawBoard=()=>{
+  const order=[20,1,18,4,13,6,10,15,2,17,3,19,7,16,8,11,14,9,12,5];
+  const pt=(r,a)=>[(r*Math.sin(a)).toFixed(2),(-r*Math.cos(a)).toFixed(2)];
+  const seg=(r1,r2,a1,a2,c)=>{const[x1,y1]=pt(r2,a1),[x2,y2]=pt(r2,a2),[x3,y3]=pt(r1,a2),[x4,y4]=pt(r1,a1);return `<path d="M${x1} ${y1}A${r2} ${r2} 0 0 1 ${x2} ${y2}L${x3} ${y3}A${r1} ${r1} 0 0 0 ${x4} ${y4}Z" fill="${c}"/>`};
+  const st=Math.PI/10;
+  let h='<circle r="200" fill="#0b0b0b"/>';
+  for(let i=0;i<20;i++){
+    const a1=(i-.5)*st,a2=(i+.5)*st,ev=i%2===0;
+    const s=ev?'#1c1c1c':'#efe4cc',m=ev?'#e0362b':'#1f8f4f';
+    h+=seg(16,99,a1,a2,s)+seg(99,107,a1,a2,m)+seg(107,162,a1,a2,s)+seg(162,170,a1,a2,m);
+    const[x,y]=pt(185,i*st);
+    h+=`<text x="${x}" y="${y}" text-anchor="middle" dominant-baseline="central">${order[i]}</text>`;
+  }
+  h+='<circle r="16" fill="#1f8f4f"/><circle r="6.4" fill="#e0362b"/>';
+  for(const a of [-.06,0,.06]){const[x,y]=pt(103,a);h+=`<g transform="translate(${x} ${y}) scale(3.8) translate(-1.5 -22.5)" style="color:#f6f1e6"><use href="#dart"/></g>`}
+  $('board').innerHTML=h;
+};
+
+/* ---------- Start ---------- */
+const start=d=>{
+  d=d||{};
+  W=okW(d.wm)?d.wm:(ld(KW,okW)||newW());
+  D=okD(d.day)?d.day:(ld(KD,okD)||{v:1,salt:Math.floor(Math.random()*1e9),days:{}});
+  X=okX(d.match)?d.match:ld(KM,okX);
+  if(!X){const nx=SCHED.find(m=>m.rd===1&&m.t+SLOT>Date.now());X={v:1,cur:nx?Object.assign(newMatch(nx.a,nx.b),{mid:nx.id}):newMatch('',''),past:[]}}
+  if(!X.win||typeof X.win!=='object')X.win={};
+  if(!X.alb||typeof X.alb!=='object'){X.alb={};for(const x of X.past){const l=x.hits>=16?3:x.bingos?2:x.hits?1:0;if(l)for(const n of [x.a,x.b])grant(n,l,x.a+' – '+x.b,x.t)}credit()}
+  sv(KW,W);sv(KD,D);sv(KM,X);
+  locate();sel=cur;
+  checkTasks(true);topSub();
+  $('name').value=W.name||'';
+  drawBoard();
+  const hk=H2K[location.hash.slice(1)];
+  if(d.set&&typeof d.set==='object'){ST=Object.assign({},SDEF,d.set);applySet()}
+  show(hk||(['home','wm','day','match','album'].includes(d.tab)?d.tab:(['home','wm','day','match','album'].includes(ST.start)?ST.start:'home')),true);
+};
+document.addEventListener('visibilitychange',()=>{if(!document.hidden&&D){const old=cur;locate();if(cur!==old){sel=cur;if(tab==='day')renderD(true)}if(tab==='wm')renderW();if(tab==='match'||tab==='home')renderTab(tab,false)}});
+window.claude?.hot?.snapshot?.(()=>({wm:W,day:D,match:X,tab,set:ST}));
+window.claude?.hot?.ready?window.claude.hot.ready(start):start(window.claude?.hot?.data??{});
+}
+</script>
+</body>
+</html>
